@@ -26,6 +26,8 @@ The web application is used during the lab sessions. It runs in the browser, wit
 
 An offline version (.zip) can be downloaded from the application footer.
 
+The lab session follows the guide *Lab guides → TP Découverte* of the application, together with the handout [`doc/TP_GALILEE_v02.pdf`](doc/TP_GALILEE_v02.pdf) (in French), which also covers the oscilloscope measurements (encoder signals and serial transmission).
+
 <p align="center">
 <img src="media/web_app/pendulum_web_app.png" alt="Pendulum Analyser web application: simulated angle and pendulum animation" width="800">
 </p>
@@ -55,7 +57,7 @@ In this repository you will find the following elements:
   - Measured data (`csv_data/`).
 - [`CAD/`](CAD/): CAD files and 3D printer files (I used Creality K1 printer), in two versions: `ver_00` and `ver_01`. The `.gcode` files are ready to print on a Creality K1 (0.4 mm nozzle, PLA); the settings of each file are summarised in [`CAD/README.md`](CAD/README.md). In a future commit I will upload the Fusion360 files.
 - [`BOM/`](BOM/): weight of the components.
-- [`doc/`](doc/): lab-session handouts (FR/EN), encoder drawing and QR code.
+- [`doc/`](doc/): current lab-session handout [`TP_GALILEE_v02`](doc/TP_GALILEE_v02.pdf) (French, PDF and DOCX), encoder slides, encoder drawing and QR code. The handouts of the Python version (2024, FR/EN) are in [`doc/v00/`](doc/v00/).
 - [`media/`](media/): pictures and screenshots.
 - Bill of material (comming soon).
 - Electrical diagram (comming soon).
