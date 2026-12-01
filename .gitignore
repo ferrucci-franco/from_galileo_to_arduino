@@ -1,4 +1,13 @@
-
+# Local, not versioned
 /do_not_commit
-Python/galileo_gui.spec
-/Python/dist
+
+# v00 Python tool: PyInstaller build artefacts (the .exe is ~300 MB)
+v00_python/galileo_gui.spec
+v00_python/dist/
+v00_python/build/
+*.exe
+__pycache__/
+
+# CAD: screen-recording videos of the slicer and 3D-mouse logs
+CAD/**/*video*.pptx
+*.log

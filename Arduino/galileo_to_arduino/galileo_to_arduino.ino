@@ -102,6 +102,7 @@ volatile bool there_is_something_to_send = LOW;
 
 // Encoder constants:
 const double encoder_CPR = 1000.0; // CPR: counts per revolution
+// const double encoder_CPR = 1024.0; // Use this line instead for a 1024-CPR encoder (same wiring).
 const double encoder_divisor = encoder_CPR * 4.0 / 360.0; // 4 pulses per count, as in any incremental encoder
 
 // Timer counter:

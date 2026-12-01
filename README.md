@@ -1,11 +1,11 @@
 # From Galileo Galilei to Arduino
 This page presents a low-budget (under USD 100) didactic tool for a simple pendulum with angle measurement and real-time plotting. 
 
-The project involves measuring the angle of a pendulum and plotting the data in real-time using a incremental encoder, an Arduino UNO board and a computer running a graphical user interface, programmed in Python.
+The project involves measuring the angle of a pendulum and plotting the data in real-time using a incremental encoder, an Arduino Mega 2560 board and a computer running the web application [Pendulum Analyser](https://ferrucci-lab.com/pendulum/). The first version of the computer software, written in Python, is kept in [`v00_python/`](v00_python/).
 
 This tool, designed by [Franco FERRUCCI](mailto:franco.ferrucci@upf.pf) is part of the 'Introduction to Practical Work' sessions in the first year of the 'Engineering Science' bachelor's program at the University of French Polynesia.
 
-You will find here all the necessary information to replicate this piece of equipment, such as the bill of material, the 3D models (for 3D printing), the code running in the Arduino board and the Python program that runs on the computer.
+You will find here all the necessary information to replicate this piece of equipment, such as the bill of material, the 3D models (for 3D printing), the code running in the Arduino board and the programs that run on the computer.
 
 
 <p align="center">
@@ -13,33 +13,63 @@ You will find here all the necessary information to replicate this piece of equi
 </p>
 
 ### How does it work?
-The Arduino board reads signals from the incremental encoder, computes the pendulum angle, and displays it on a physical display. Simultaneously, it sends the data via a serial interface to a computer. A tool on the computer runs Python code that plots the pendulum angle in real time and allows the user to save the data to disk as a CSV file.
+The Arduino board reads signals from the incremental encoder, computes the pendulum angle, and displays it on a physical display. Simultaneously, it sends the data via a serial interface to a computer. A tool on the computer plots the pendulum angle in real time and allows the user to save the data to disk as a CSV file. Since 2025 this tool is the web application [Pendulum Analyser](https://ferrucci-lab.com/pendulum/); before, it was the Python GUI in [`v00_python/`](v00_python/).
+
+### Web application: Pendulum Analyser
+**[https://ferrucci-lab.com/pendulum/](https://ferrucci-lab.com/pendulum/)**
+
+The web application is used during the lab sessions. It runs in the browser, without installation, and is available in English, French and Spanish. Its tabs are:
+- **Introduction**: historical context (Galileo, Huygens, Newton, Foucault) and description of the bench.
+- **Acquisition & Simulation**: real-time acquisition from the Arduino over the serial port (Web Serial API, Chrome or Edge), or simulation of the pendulum with an animation.
+- **Post-processing**: analysis of the recorded CSV files (period, damping, phase plot, system identification).
+- **Lab guides**: the lab-session handouts.
+
+An offline version (.zip) can be downloaded from the application footer.
+
+<p align="center">
+<img src="media/web_app/pendulum_web_app.png" alt="Pendulum Analyser web application: simulated angle and pendulum animation" width="800">
+</p>
 
 ## Table of Contents
+- [Web application: Pendulum Analyser](#web-application-pendulum-analyser)
 - [Repository recap](#repository-recap)
+- [Wiring (Arduino Mega 2560)](#wiring-arduino-mega-2560)
 - [Videos](#videos)
 - [Photos & Screenshots](#photos--screenshots)
   - [Photos](#photos)
   - [Real-Time Plot](#real-time-plot)
   - [Exported CSV file visualisation](#exported-csv-file-visualisation)
   - [Curve fitting](#curve-fitting)
-- [Requirements](#requirements)
-- [Python Code Installation](#python-code-installation)
+- [Python tools (v00)](#python-tools-v00)
 - [Contribution](#contribution)
 - [Contact](#contact)
 
 ## Repository recap
 In this repository you will find the following elements:
-- Arduino code
-- Python code for:
+- [`Arduino/`](Arduino/): Arduino code (Arduino Mega 2560). The same firmware is used with the web application and with the Python tools. The encoder resolution is set by `encoder_CPR` (1000 by default; a commented line gives 1024).
+- [`v00_python/`](v00_python/): first version of the computer software (Python), replaced by the web application:
   - The real-time graphical user interface (GUI)
   - An off-line data visualization tool of CSV measured data (using Plotly library).
   - A script with a curve-fitting tool for a sinusoidal curve with exponential decay.
   - A script with the numerical integration of the equations of motion of a physical pendulum and comparison with measurement (with an example!).
-- CAD files and 3D printer files (I used Creality K1 printer). In a future commit I will upload the Fusion360 files.
-- Pictures and screenshots.
+  - Measured data (`csv_data/`).
+- [`CAD/`](CAD/): CAD files and 3D printer files (I used Creality K1 printer), in two versions: `ver_00` and `ver_01`. The `.gcode` files are ready to print on a Creality K1 (0.4 mm nozzle, PLA); the settings of each file are summarised in [`CAD/README.md`](CAD/README.md). In a future commit I will upload the Fusion360 files.
+- [`BOM/`](BOM/): weight of the components.
+- [`doc/`](doc/): lab-session handouts (FR/EN), encoder drawing and QR code.
+- [`media/`](media/): pictures and screenshots.
 - Bill of material (comming soon).
 - Electrical diagram (comming soon).
+
+## Wiring (Arduino Mega 2560)
+| Arduino pin | Connected to |
+|---|---|
+| D2, D3 | Encoder channels A and B (external interrupts) |
+| D4 | Push button (reset of the angle to zero) |
+| D5, D6 | Copy of encoder channels A and B, to green banana sockets (oscilloscope) |
+| D1 (TX) | Red banana socket, to observe the transmitted serial frame on an oscilloscope |
+| D10, D11, D12 | MAX7219 7-segment display: CLK, CS, DIN |
+| 5V, GND | Encoder and display supply |
+
 ## Videos
 For an overview and demonstration of the project, you can watch the following videos:
 - [Video 1 (YouTube)](https://youtu.be/FJ6ZPmrugeg?si=X3V44YTVULSpro3k)
@@ -58,6 +88,8 @@ Here are some photos and screenshots of the project in action:
 <img src="media/ver00/photos/IMG_0443.JPEG" alt="Photo 2" width="600">
 </p>
 
+The three screenshots below come from the Python tools (v00).
+
 ### Real-Time Plot
 <p align="center">
 <img src="media/ver00/screenshots/screenshot_02.png" alt="Real-Time Plot" width="600">
@@ -73,58 +105,9 @@ Here are some photos and screenshots of the project in action:
 <img src="media/ver00/screenshots/screenshot_05.png" alt="Example Data Plot" width="600">
 </p>
 
-## Requirements
-- Arduino or compatible microcontroller
-- Python 3.x
-- Required Python libraries: `PyQt5`, `pyqtgraph`, `serial`, `pandas`, `plotly`
+## Python tools (v00)
+The requirements and installation instructions of the Python tools are in [`v00_python/README.md`](v00_python/README.md).
 
-## Python Code Installation
-To set up the necessary environment for running the provided Python code, follow the instructions below. This guide will walk you through creating an Anaconda environment called `galileo_to_arduino` and installing all the required libraries.
-### Step 1: Install Anaconda
-If you do not have Anaconda installed, you can download and install it from [the official Anaconda website](https://www.anaconda.com/products/distribution). If you don't have that much room in you hard drive, try Miniconda instead [(see link here)](https://docs.anaconda.com/miniconda/)
-### Step 2: Create a New Environment
-Open the Anaconda prompt and execute the following commands to create a new environment called `galileo_to_arduino`:
-```
-conda create --name galileo_to_arduino
-```
-### Step 3: Activate the Environment
-Activate the newly created environment with the following command:
-```
-conda activate galileo_to_arduino
-```
-### Step 4: Install Required Libraries
-Install the necessary libraries using the following commands:
-```
-conda install pyqt
-conda install -c conda-forge pyqtgraph
-conda install -c conda-forge pyserial
-conda install pandas
-conda install numpy
-conda install scipy
-conda install -c plotly plotly
-```
-### Step 5: Verify the Installation
-To ensure all the libraries are installed correctly, you can run the following Python code:
-```
-import sys
-import re
-import os
-from PyQt5.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QHBoxLayout, QWidget, QPushButton, QComboBox, QCheckBox, QLabel
-from PyQt5.QtCore import QTimer, QThread, pyqtSignal
-import pyqtgraph as pg
-import serial
-import serial.tools.list_ports
-import datetime
-import pandas as pd
-import numpy as np
-from scipy.integrate import solve_ivp
-import plotly.graph_objs as go
-import plotly.io as pio
-from scipy.optimize import curve_fit
-import scipy.fftpack
-from plotly.subplots import make_subplots
-```
-If no errors occur, the environment is set up correctly.
 ## Contribution
 Feel free to contribute to this project by providing feedback, bug reports, or enhancements. You can also fork the repository and submit a pull request.
 ## Contact
