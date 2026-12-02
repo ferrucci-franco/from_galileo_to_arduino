@@ -1,11 +1,13 @@
 """Generate the wiring diagram of the 'From Galileo to Arduino' bench as SVG.
 
-Usage: python3 make_wiring_diagram.py wiring_diagram.svg
+Usage: python3 make_wiring_diagram.py wiring_diagram.svg          (bench as built)
+       python3 make_wiring_diagram.py wiring_diagram_altimu.svg --imu  (with AltIMU-10 v6)
 Pin assignment taken from Arduino/galileo_to_arduino/galileo_to_arduino.ino.
 """
 import math
 import sys
 
+IMU = "--imu" in sys.argv[2:]
 W, H = 1500, 1000
 FONT = "Helvetica, Arial, 'DejaVu Sans', sans-serif"
 out = []
@@ -80,8 +82,12 @@ add("""<defs>
 </defs>""")
 add(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
 add(f'<rect x="8" y="8" width="{W - 16}" height="{H - 16}" rx="16" fill="#fbfcfd" stroke="#dfe4e8"/>')
-text(W / 2, 50, "From Galileo to Arduino — wiring diagram", 27, "#1d2b36", weight="bold")
-text(W / 2, 78, "Arduino Mega 2560 · incremental encoder · MAX7219 display · front panel · PC (web app)", 15, "#5d6d7e")
+if IMU:
+    text(W / 2, 50, "From Galileo to Arduino — wiring diagram with AltIMU-10 v6", 27, "#1d2b36", weight="bold")
+    text(W / 2, 78, "Arduino Mega 2560 · incremental encoder · MAX7219 display · front panel · AltIMU-10 v6 (I²C) · PC (web app)", 15, "#5d6d7e")
+else:
+    text(W / 2, 50, "From Galileo to Arduino — wiring diagram", 27, "#1d2b36", weight="bold")
+    text(W / 2, 78, "Arduino Mega 2560 · incremental encoder · MAX7219 display · front panel · PC (web app)", 15, "#5d6d7e")
 
 # ---------------------------------------------------------------- Arduino Mega 2560
 BX, BY, BW, BH = 330, 520, 700, 370
@@ -301,6 +307,34 @@ for x, s, c, y in ((530, "D12", C["DIN"], 488), (548, "D11", "#7f8c8d", 470), (5
                    (692, "D3", C["B"], 488), (710, "D2", C["A"], 470), (728, "D1", C["TX"], 488)):
     tag(x, y, s, c)
 
+# ---------------------------------------------------------------- AltIMU-10 v6 (optional)
+if IMU:
+    add('<g filter="url(#sh)"><rect x="60" y="392" width="190" height="96" rx="6" fill="#1d4fa0" stroke="#123a7a" stroke-width="1.5"/></g>')
+    add('<rect x="84" y="420" width="30" height="30" rx="2" fill="#1e1e1e"/>')
+    add('<rect x="132" y="424" width="22" height="22" rx="2" fill="#1e1e1e"/>')
+    add('<rect x="170" y="428" width="16" height="16" rx="2" fill="#1e1e1e"/>')
+    text(99, 466, "LSM6DSO", 8.5, "#dfe8ff")
+    text(143, 466, "LIS3MDL", 8.5, "#dfe8ff")
+    text(178, 478, "LPS22DF", 8.5, "#dfe8ff")
+    text(84, 410, "AltIMU-10 v6", 11, "#ffffff", anchor="start", weight="bold")
+    text(155, 382, "AltIMU-10 v6 — on the pendulum arm", 13, "#1d2b36", weight="bold")
+    text(155, 506, "gyro + accel · magnetometer · barometer", 11, "#5d6d7e")
+    IMUP = {"SDA": 410, "SCL": 430, "VIN": 450, "GND": 470}
+    for name, y in IMUP.items():
+        add(f'<rect x="{240}" y="{y - 5}" width="10" height="10" fill="#d4af37" stroke="#8a6d1a"/>')
+        text(234, y + 4, name, 9.5, "#ffffff", anchor="end", weight="bold")
+    C_SDA, C_SCL = "#e84393", "#fdcb6e"
+    sx, sy = pins["SDA"]
+    cx_, cy_ = pins["SCL"]
+    wire([(sx, sy - 4), (sx, 410), (250, 410)], C_SDA)
+    wire([(cx_, cy_ - 4), (cx_, 430), (250, 430)], C_SCL)
+    wire([(250, 450), (300, 450), (300, 456)], "#c0392b", 3.5)
+    vcc(300, 456)
+    wire([(250, 470), (272, 470), (272, 478)], "#1d1d1d", 3.5)
+    gnd(272, 478)
+    hl("SDA", C_SDA)
+    hl("SCL", C_SCL)
+
 # ---------------------------------------------------------------- legend
 LX, LY = 1062, 520
 add(f'<rect x="{LX}" y="{LY}" width="413" height="440" rx="12" fill="#ffffff" stroke="#dfe4e8"/>')
@@ -315,19 +349,27 @@ rows = [
     (C["CLK"], "D10", "MAX7219 CLK"),
     (C["CS"], "D11", "MAX7219 CS"),
     (C["DIN"], "D12", "MAX7219 DIN"),
-    ("#c0392b", "5V", "Encoder +V, display VCC"),
-    ("#1d1d1d", "GND", "Encoder 0V, display, button, black socket"),
+    ("#c0392b", "5V", "Encoder +V, display VCC" + (", IMU VIN" if IMU else "")),
+    ("#1d1d1d", "GND", "Encoder 0V, display, button, black socket" if not IMU else "Encoder 0V, display, button, socket, IMU"),
 ]
+if IMU:
+    rows[9:9] = [("#e84393", "SDA", "AltIMU-10 v6 SDA (I²C data)"), ("#fdcb6e", "SCL", "AltIMU-10 v6 SCL (I²C clock)")]
+ROW = 24 if IMU else 27
 for i, (col, pin, desc) in enumerate(rows):
-    y = LY + 66 + i * 27
+    y = LY + 66 + i * ROW
     add(f'<line x1="{LX + 22}" y1="{y - 4}" x2="{LX + 52}" y2="{y - 4}" stroke="{col}" stroke-width="5" stroke-linecap="round"/>')
     text(LX + 64, y, pin, 12.5, "#1d2b36", anchor="start", weight="bold")
     text(LX + 132, y, desc, 12.5, "#34495e", anchor="start")
-ny = LY + 66 + len(rows) * 27 + 6
+ny = LY + 66 + len(rows) * ROW + 6
 add(f'<line x1="{LX + 20}" y1="{ny - 14}" x2="{LX + 393}" y2="{ny - 14}" stroke="#dfe4e8"/>')
-for i, s in enumerate(["Encoder Z (index) is not connected.",
-                       "Both front-panel drawings are the same panel.",
-                       "Firmware: Arduino/galileo_to_arduino (encoder_CPR = 1000)."]):
+notes = ["Encoder Z (index) is not connected.",
+         "Both front-panel drawings are the same panel.",
+         "Firmware: Arduino/galileo_to_arduino (encoder_CPR = 1000)."]
+if IMU:
+    notes = ["SDA/SCL next to AREF = D20/D21 (Mega) = A4/A5 (UNO).",
+             "IMU VDD and SA0 not connected. Encoder Z not connected.",
+             "Both front-panel drawings are the same panel."]
+for i, s in enumerate(notes):
     text(LX + 22, ny + 6 + i * 19, s, 11.5, "#5d6d7e", anchor="start")
 gnd(LX + 268, LY + 14)
 text(LX + 284, LY + 33, "= GND", 11, "#5d6d7e", anchor="start")
