@@ -11,3 +11,7 @@ __pycache__/
 # CAD: screen-recording videos of the slicer and 3D-mouse logs
 CAD/**/*video*.pptx
 *.log
+
+# Python analysis outputs
+python/results/
+.pytest_cache/
