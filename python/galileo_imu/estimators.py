@@ -16,7 +16,8 @@ Calibration (calibrate()):
      comes out several mm too large.
 
 Estimators of θ using the IMU only (the encoder is the reference):
-  gyro_integration, accel_tilt, accel_tilt_compensated, complementary, kalman_imu.
+  gyro_integration, accel_tilt, accel_tilt_compensated, complementary (P), complementary_pi (PI, Mahony: also
+  estimates the gyro bias), kalman_imu.
 Fusion encoder + gyroscope for θ' (better than differentiating the quantised encoder): kalman_rts_encoder_gyro.
 """
 from __future__ import annotations
@@ -252,6 +253,37 @@ def complementary(w, theta_acc, dt, tau_s=1.0, theta0=None):
             x = alpha * x + (1 - alpha) * ta
         out[i] = x
     return out
+
+
+def pi_gains(tau_s=1.0, zeta=1.0):
+    """Gains of the PI estimator from the time constant of the proportional part (Kp = 1/τ, the same as the
+    complementary filter) and the damping ζ of the second-order loop s² + Kp·s + Ki: ωn = Kp/(2ζ), Ki = ωn²."""
+    kp = 1.0 / tau_s
+    wn = kp / (2.0 * zeta)
+    return kp, wn * wn
+
+
+def complementary_pi(w, theta_acc, dt, kp=1.0, ki=0.25, theta0=None, bias0=0.0):
+    """Complementary filter with a PI correction (Mahony): the integral of the error estimates the gyro bias b̂
+    and removes it, so a constant bias leaves no permanent error (the P filter keeps b·τ). Loop polynomial
+    s² + Kp·s + Ki = s² + 2ζωn·s + ωn². Discrete form, predict then correct, gyroscope integrated with
+    trapezoids (no half-sample lag):
+        p = θ_{k-1} + dt·((ω_k + ω_{k-1})/2 − b̂_{k-1});  e = θ_acc,k − p;  θ_k = p + Kp·dt·e;  b̂_k = b̂_{k-1} − Ki·dt·e
+    Returns (θ, b̂) in ° and °/s. With ki = 0 it is the P complementary filter with τ = 1/kp."""
+    n = len(theta_acc)
+    th = np.empty(n)
+    bias = np.empty(n)
+    x = theta_acc[0] if theta0 is None else theta0
+    b = bias0
+    th[0], bias[0] = x, b
+    for i in range(1, n):
+        p = x + dt * (0.5 * (w[i] + w[i - 1]) - b)
+        ta = theta_acc[i] + 360.0 * np.round((p - theta_acc[i]) / 360.0)   # same turn as the estimate
+        e = ta - p
+        x = p + kp * dt * e
+        b = b - ki * dt * e
+        th[i], bias[i] = x, b
+    return th, bias
 
 
 def kalman_imu(w, theta_acc, dt, q_theta=0.05, q_bias=1e-4, r_acc=4.0, theta0=None):

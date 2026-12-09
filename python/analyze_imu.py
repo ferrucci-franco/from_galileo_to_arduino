@@ -28,6 +28,7 @@ COLUMNS = {
     "accelerometer tilt": "theta_acc_deg",
     "accel. tilt, compensated": "theta_acc_comp_deg",
     "complementary": "theta_complementary_deg",
+    "complementary PI": "theta_complementary_pi_deg",
     "Kalman (IMU only)": "theta_kalman_deg",
     "encoder, finite difference": "omega_enc_diff_dps",
     "encoder, Savitzky–Golay": "omega_enc_savgol_dps",
@@ -70,6 +71,11 @@ def main():
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--free", type=float, default=None, help="release time (s): start of the free oscillation")
     ap.add_argument("--tau", type=float, default=1.0, help="time constant of the complementary filter (s)")
+    ap.add_argument("--zeta", type=float, default=1.0,
+                    help="damping of the PI estimator (Kp = 1/tau, Ki = (Kp/2ζ)²); default 1")
+    ap.add_argument("--keep-bias", action="store_true",
+                    help="do not remove the gyro bias measured at rest (as if it had not been measured): "
+                         "shows the permanent error of the P filter and the bias estimate of the PI")
     ap.add_argument("--out", default="results")
     ap.add_argument("--no-plots", action="store_true")
     args = ap.parse_args()
@@ -88,6 +94,9 @@ def main():
 
     tau = cal.delay_ms * 1e-3
     w, fr, ft = E.imu_signals(d, cal)
+    if args.keep_bias:
+        w = w + cal.gyro_sign * cal.gyro_bias_dps[cal.gyro_axis] / cal.gyro_scale
+        print("Gyro bias NOT removed (--keep-bias)")
     th_enc = d["theta_enc"]
     th0 = E.shift(th_enc, dt, -tau)[0]
     est = {
@@ -96,9 +105,14 @@ def main():
         "accel. tilt, compensated": E.accel_tilt_compensated(fr, ft, w, dt, cal.r_m),
     }
     est[f"complementary (τ={args.tau:g} s)"] = E.complementary(w, est["accel. tilt, compensated"], dt, args.tau)
+    kp, ki = E.pi_gains(args.tau, args.zeta)
+    th_pi, b_pi = E.complementary_pi(w, est["accel. tilt, compensated"], dt, kp, ki)
+    est[f"complementary PI (τ={args.tau:g} s, ζ={args.zeta:g})"] = th_pi
     est["Kalman (IMU only)"] = E.kalman_imu(w, est["accel. tilt, compensated"], dt)[0]
+    print(f"PI estimator: Kp = {kp:.4g} 1/s, Ki = {ki:.4g} 1/s²; bias estimate at the end {b_pi[-1]:+.4f} °/s")
     # bring every IMU estimate to the encoder time base
     est = {k: E.shift(v, dt, tau) for k, v in est.items()}
+    b_pi = E.shift(b_pi, dt, tau)
 
     w_al = E.shift(w, dt, tau)
     rates = {
@@ -148,10 +162,14 @@ def main():
     cols = {"t_s": t, "phase": phase, "theta_enc_deg": th_enc,
             "acc_tan_g": ft_cal, "acc_rad_g": fr_cal}
     cols.update({column(k): v for k, v in est.items() if k != "encoder"})
+    cols["bias_pi_dps"] = b_pi
     cols.update({column(k): v for k, v in rates.items()})
     cols["gyro_residual_bias_dps"] = b_f
     if truth is not None:
         cols["theta_true_deg"], cols["omega_true_dps"] = th_ref, w_ref
+    # errors of every angle estimate against the reference (encoder, or truth in simulation), wrapped to ±180°
+    for k, v in est.items():
+        cols["err_" + column(k).removeprefix("theta_")] = E.angle_diff(v, th_ref)
     path = os.path.join(args.out, "estimates.csv")
     pd.DataFrame(cols).to_csv(path, index=False, float_format="%.6g")
     with open(os.path.join(args.out, "calibration.txt"), "w") as f:

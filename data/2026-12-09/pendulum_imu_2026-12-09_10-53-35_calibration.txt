@@ -1,0 +1,6 @@
+rest at start: 12.77 s, encoder angle 0.00°
+gyro bias: (+0.080, -0.485, +0.427) °/s
+gyro axis of the pendulum: +z, scale factor 1.0046 (gyro / encoder)
+delay of the IMU sample: +3.00 ms
+accelerometer: radial -x, tangential -y, r = 62.0 mm
+accelerometer errors (corrected): gain tangential 1.0031, radial 1.0104; offset tangential +24.7 mg, radial -15.6 mg; mounting angle -0.40°; cross terms +0.0067, -0.0072

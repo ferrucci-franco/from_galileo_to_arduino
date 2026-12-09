@@ -62,7 +62,8 @@ An AltIMU-10 v6 (Pololu: LSM6DSO gyroscope and accelerometer, LIS3MDL magnetomet
 ## Repository recap
 In this repository you will find the following elements:
 - [`Arduino/`](Arduino/): Arduino code (Arduino Mega 2560; also runs unchanged on an UNO R3). [`galileo_to_arduino`](Arduino/galileo_to_arduino/): firmware v1, used with the web application and with the Python tools. [`galileo_to_arduino_imu`](Arduino/galileo_to_arduino_imu/): firmware v2, same behaviour by default plus the IMU mode (see above). The encoder resolution is set by `encoder_CPR` (1000 by default; a commented line gives 1024).
-- [`python/`](python/): Python tools of the IMU extension (acquisition, calibration, estimators, simulator).
+- [`python/`](python/): Python tools of the IMU extension (acquisition, calibration with or without the encoder, estimators, simulator).
+- [`data/`](data/): bench recordings with the IMU (raw CSV from the web application) and their processed data (all estimates and their errors against the encoder).
 - [`v00_python/`](v00_python/): first version of the computer software (Python), replaced by the web application:
   - The real-time graphical user interface (GUI)
   - An off-line data visualization tool of CSV measured data (using Plotly library).
