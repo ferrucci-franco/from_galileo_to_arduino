@@ -64,9 +64,14 @@ def test_simulation_calibration_and_estimators(tmp_path):
     assert 0.8 < cal.delay_ms < 2.2
     assert abs(cal.r_m - 0.05) < 0.003
     np.testing.assert_allclose(cal.gyro_bias_dps, truth["gyro_bias_dps"], atol=0.02)
+    # accelerometer gains and offsets (body x radial, y tangential; signed axes as in the calibration)
+    assert abs(cal.acc_M[0][0] - truth["acc_gain"][1]) < 0.005 and abs(cal.acc_M[1][1] - truth["acc_gain"][0]) < 0.005
+    assert abs(cal.acc_b_g[0] - cal.acc_tan_sign * truth["acc_bias_g"][1]) < 0.005
+    assert abs(cal.acc_b_g[1] - cal.acc_radial_sign * truth["acc_bias_g"][0]) < 0.005
     w, fr, ft = E.imu_signals(d, cal)
-    th_acc = E.accel_tilt_compensated(fr, ft, w, d["dt"], cal.r_m) - cal.acc_offset_deg
+    th_acc = E.accel_tilt_compensated(fr, ft, w, d["dt"], cal.r_m)
     th_c = E.shift(E.complementary(w, th_acc, d["dt"], 1.0), d["dt"], cal.delay_ms * 1e-3)
     th_ref = np.interp(d["t"], truth["t"] - truth["t"][0], truth["theta_deg"])
     m = d["t"] > 24
-    assert E.rms(th_c[m] - th_ref[m]) < 0.2
+    assert E.rms(E.angle_diff(th_c[m], th_ref[m])) < 0.2
+    assert E.angle_diff(370.0, 5.0) == 5.0 and E.angle_diff(-179.0, 179.0) == 2.0

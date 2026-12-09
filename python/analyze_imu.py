@@ -8,17 +8,36 @@ then comparison of the angle and angular-velocity estimators.
 The CSV is the one saved by the web app Pendulum IMU (https://ferrucci-lab.com/pendulum-imu/) or by
 acquire_imu.py. --free: time (s) at which the pendulum is released (start of the free oscillation); the
 metrics are then given separately for the motion by hand and for the free oscillation.
-Outputs: calibration and metrics on the console, figures (PNG) and estimates (CSV) in --out.
+Outputs: calibration and metrics on the console, figures (PNG), calibration (calibration.txt) and the processed
+data (estimates.csv: one row per sample, encoder, calibrated IMU and every estimate) in --out.
 """
 import argparse
 import os
 import sys
 
 import numpy as np
+import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from galileo_imu import estimators as E                       # noqa: E402
 from galileo_imu import protocol as P, record as R            # noqa: E402
+
+# column names of estimates.csv (no commas or spaces: any spreadsheet reads it)
+COLUMNS = {
+    "gyro integration": "theta_gyro_int_deg",
+    "accelerometer tilt": "theta_acc_deg",
+    "accel. tilt, compensated": "theta_acc_comp_deg",
+    "complementary": "theta_complementary_deg",
+    "Kalman (IMU only)": "theta_kalman_deg",
+    "encoder, finite difference": "omega_enc_diff_dps",
+    "encoder, Savitzky–Golay": "omega_enc_savgol_dps",
+    "gyroscope (calibrated)": "omega_gyro_dps",
+    "encoder + gyro (Kalman RTS)": "omega_enc_gyro_rts_dps",
+}
+
+
+def column(label):
+    return COLUMNS.get(label.split(" (τ")[0], label)
 
 
 def load(args):
@@ -73,8 +92,8 @@ def main():
     th0 = E.shift(th_enc, dt, -tau)[0]
     est = {
         "gyro integration": E.gyro_integration(w, dt, th0),
-        "accelerometer tilt": E.accel_tilt(fr, ft) - cal.acc_offset_deg,
-        "accel. tilt, compensated": E.accel_tilt_compensated(fr, ft, w, dt, cal.r_m) - cal.acc_offset_deg,
+        "accelerometer tilt": E.accel_tilt(fr, ft),
+        "accel. tilt, compensated": E.accel_tilt_compensated(fr, ft, w, dt, cal.r_m),
     }
     est[f"complementary (τ={args.tau:g} s)"] = E.complementary(w, est["accel. tilt, compensated"], dt, args.tau)
     est["Kalman (IMU only)"] = E.kalman_imu(w, est["accel. tilt, compensated"], dt)[0]
@@ -90,15 +109,20 @@ def main():
     th_f, w_f, b_f = E.kalman_rts_encoder_gyro(th_enc, w_al, dt, deg_per_count=deg_count)
     rates["encoder + gyro (Kalman RTS)"] = w_f
 
-    # reference: truth (simulation) or encoder / fused rate (real data)
+    # reference: truth (simulation), or the encoder alone (real data). For the rate the reference is the
+    # Savitzky–Golay derivative of the encoder: it has its own noise (quantisation, ~1 °/s), so the errors of
+    # the rate estimates are upper bounds. (The encoder + gyro fusion is not used as a reference: it contains
+    # the gyroscope, which would then be compared with itself.)
     if truth is not None:
         th_ref = np.interp(t, truth["t"] - truth["t"][0], truth["theta_deg"])
         w_ref = np.interp(t, truth["t"] - truth["t"][0], truth["omega_dps"])
         ref_name = "true values (simulation)"
+        w_ref_key = None
         est = {"encoder": th_enc, **est}
     else:
-        th_ref, w_ref = th_enc, w_f
-        ref_name = "encoder (angle) and encoder + gyro fusion (rate)"
+        w_ref_key = "encoder, Savitzky–Golay"
+        th_ref, w_ref = th_enc, rates[w_ref_key]
+        ref_name = "encoder (angle) and its Savitzky–Golay derivative (rate)"
     phases = {"all": t >= cal.rest_s}
     if t_free:
         phases = {"by hand": (t >= cal.rest_s) & (t < t_free), "free oscillation": t >= t_free + 0.5}
@@ -106,21 +130,33 @@ def main():
     print(f"\n== Angle estimators: RMS error (°) against {ref_name}")
     print(f"{'estimator':32s}" + "".join(f"{p:>18s}" for p in phases))
     for k, v in est.items():
-        print(f"{k:32s}" + "".join(f"{E.rms(v[m] - th_ref[m]):18.3f}" for m in phases.values()))
-    print(f"\n== Angular velocity: RMS error (°/s) against {ref_name}")
+        print(f"{k:32s}" + "".join(f"{E.rms(E.angle_diff(v[m], th_ref[m])):18.3f}" for m in phases.values()))
+    print(f"\n== Angular velocity: RMS difference (°/s) against {ref_name}")
     print(f"{'estimate':32s}" + "".join(f"{p:>18s}" for p in phases))
     for k, v in rates.items():
-        if truth is None and k.startswith("encoder + gyro"):
+        if k == w_ref_key:
             continue
         print(f"{k:32s}" + "".join(f"{E.rms(v[m] - w_ref[m]):18.3f}" for m in phases.values()))
 
-    out = np.column_stack([t, th_enc] + list(est.values()) + list(rates.values()))
-    header = ",".join(["t_s", "theta_enc_deg"] + [f"theta[{k}]" for k in est] + [f"omega[{k}]" for k in rates])
-    np.savetxt(os.path.join(args.out, "estimates.csv"), out, delimiter=",", header=header, comments="",
-               fmt="%.6g")
+    # processed data: one row per sample, on the encoder time base
+    fr_cal, ft_cal = (E.shift(x, dt, tau) for x in (fr, ft))
+    phase = np.full(len(t), "motion", dtype=object)
+    phase[t < cal.rest_s] = "rest"
+    if t_free:
+        phase[(t >= cal.rest_s) & (t < t_free)] = "hand"
+        phase[t >= t_free] = "free"
+    cols = {"t_s": t, "phase": phase, "theta_enc_deg": th_enc,
+            "acc_tan_g": ft_cal, "acc_rad_g": fr_cal}
+    cols.update({column(k): v for k, v in est.items() if k != "encoder"})
+    cols.update({column(k): v for k, v in rates.items()})
+    cols["gyro_residual_bias_dps"] = b_f
+    if truth is not None:
+        cols["theta_true_deg"], cols["omega_true_dps"] = th_ref, w_ref
+    path = os.path.join(args.out, "estimates.csv")
+    pd.DataFrame(cols).to_csv(path, index=False, float_format="%.6g")
     with open(os.path.join(args.out, "calibration.txt"), "w") as f:
         f.write(cal.summary() + "\n")
-    print(f"\nEstimates written to {os.path.join(args.out, 'estimates.csv')}")
+    print(f"\nProcessed data written to {path}")
 
     if not args.no_plots:
         plots(args.out, t, th_ref, est, w_ref, rates, d, cal, t_free, ref_name)
@@ -140,7 +176,7 @@ def plots(out, t, th_ref, est, w_ref, rates, d, cal, t_free, ref_name):
     axs[0].set_title(f"Angle estimators — reference: {ref_name}")
     for k, v in est.items():
         if k != "encoder":
-            axs[1].plot(t, v - th_ref, lw=1, label=k)
+            axs[1].plot(t, E.angle_diff(v, th_ref), lw=1, label=k)
     axs[1].set_ylabel("error (°)")
     axs[1].set_ylim(-30, 30)
     axs[2].plot(t, w_ref, "k", lw=2, label="reference")

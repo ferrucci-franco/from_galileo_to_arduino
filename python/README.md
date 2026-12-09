@@ -51,8 +51,18 @@ python analyze_imu.py recording.csv            # or --free 23.5 to give the rele
 python analyze_imu.py --simulate               # synthetic recording: the true angle is known
 ```
 
-It prints the calibration and the RMS errors of each estimator, and writes figures (PNG), the estimates (CSV)
-and the calibration in `results/`.
+It prints the calibration and the RMS errors of each estimator, and writes in `results/`: figures (PNG),
+`calibration.txt`, and `estimates.csv`, the processed data (one row per sample, on the encoder time base):
+
+| Column | Content |
+|---|---|
+| `t_s`, `phase` | time (s); `rest`, `hand` (before the release) or `free` (after) |
+| `theta_enc_deg` | encoder angle (reference) |
+| `acc_tan_g`, `acc_rad_g` | calibrated specific force, tangential and radial (g) |
+| `theta_gyro_int_deg`, `theta_acc_deg`, `theta_acc_comp_deg`, `theta_complementary_deg`, `theta_kalman_deg` | angle estimates with the IMU only |
+| `omega_enc_diff_dps`, `omega_enc_savgol_dps` | θ' from the encoder: finite difference, Savitzky–Golay |
+| `omega_gyro_dps` | θ' from the calibrated gyroscope |
+| `omega_enc_gyro_rts_dps`, `gyro_residual_bias_dps` | θ' from the encoder + gyroscope fusion (Kalman + RTS), and its residual gyro bias |
 
 ### Calibration (encoder as reference)
 
@@ -63,8 +73,11 @@ and the calibration in `results/`.
 | Delay of the IMU sample | Least squares between the gyroscope and dθ/dt over a 0.1 ms grid of delays |
 | Scale factor | Least squares gyroscope = k · dθ/dt |
 | Accelerometer axes | Radial: carries gravity at rest; tangential: the third axis, sign against sin θ |
-| Distance r axis–sensor | Least squares on f_t = r·θ'' + g·sin θ and f_r = −r·θ'² − g·cos θ |
-| Mounting angle | Accelerometer angle minus encoder angle at rest |
+| Distance r axis–sensor, accelerometer gains, offsets, cross terms, mounting angle | Model [f_t, f_r]measured = M·[f_t, f_r] + b with f_t = r·θ'' + g·sin θ and f_r = −r·θ'² − g·cos θ. For a given r, M (2×2) and b by linear least squares; r minimises the residual. One robust pass discards outliers (knocks). |
+
+The accelerometer errors must be in the model: without M and b, a gain or offset error of a few % (within the
+LSM6DSO tolerances) is taken by the centripetal term r·θ'², which is always positive, and r comes out too large
+(on the bench: 70 to 89 mm depending on the data, instead of 66 mm measured with a ruler).
 
 ### Estimators
 
@@ -85,10 +98,10 @@ RMS error against the true values:
 |---|---|---|
 | encoder (quantisation 0.09°) | 0.054 | 0.052 |
 | gyroscope integration | 0.076 | 0.132 |
-| accelerometer tilt | 25.7 | 3.57 |
-| compensated tilt | 0.31 | 0.16 |
-| complementary filter (τ = 1 s) | 0.038 | 0.034 |
-| Kalman (IMU only) | 0.046 | 0.032 |
+| accelerometer tilt | 6.84 | 3.60 |
+| compensated tilt | 0.26 | 0.14 |
+| complementary filter (τ = 1 s) | 0.049 | 0.037 |
+| Kalman (IMU only) | 0.046 | 0.034 |
 
 | Angular velocity (°/s) | by hand | free oscillation |
 |---|---|---|
@@ -97,8 +110,26 @@ RMS error against the true values:
 | gyroscope (calibrated) | 0.51 | 0.37 |
 
 The simulation recovers the parameters it was given: bias (0.6, −0.4, 0.9) °/s, scale factor 1.012, delay 1.5 ms
-(mean of the age of the IMU sample), r = 50 mm, mounting angle 1.5°. On the real bench the numbers will differ;
-the method is the same.
+(mean of the age of the IMU sample), r = 50 mm, accelerometer gains 1.012 (radial) and 0.986 (tangential), offsets
++18 mg and −11 mg, mounting angle 1.5°.
+
+### Results on the bench (8 December 2026, firmware v2, 200 Hz, ±1000 °/s, ±8 g)
+
+Recording of 397 s: 15 s at rest, 50 s by hand, release at 93.5°, free oscillation until rest, 40 s at rest.
+No lost sample, period 5.00 ± 0.02 ms, no I²C error.
+
+Calibration: gyroscope axis +z, scale factor 1.002, delay 3.1 ms, bias identical (< 0.01 °/s) at the beginning and at
+the end; r = 65.5 mm (66 mm measured with a ruler, from the axis to the LSM6DSO); accelerometer gains 1.011 (radial)
+and 1.002 (tangential), offsets −19 mg (radial) and +25 mg (tangential), mounting angle 0.0°. A second recording gives
+r = 65.8 mm and the same gains and offsets within 2 mg.
+
+| RMS error against the encoder (°) | by hand | free oscillation |
+|---|---|---|
+| gyroscope integration | 0.38 | 1.08 (drift: −1.3° after 5 min) |
+| accelerometer tilt | 1.83 | 3.23 |
+| compensated tilt | 0.42 | 0.29 |
+| complementary filter (τ = 1 s) | 0.12 | 0.09 |
+| Kalman (IMU only) | 0.12 | 0.10 |
 
 ![Angle estimators on a simulated recording](../media/python_imu/angle_estimators.png)
 ![Angular velocity near a turning point](../media/python_imu/angular_velocity_zoom.png)

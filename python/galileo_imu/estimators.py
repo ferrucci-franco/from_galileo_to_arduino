@@ -9,7 +9,11 @@ Calibration (calibrate()):
   3. delay of the IMU sample with respect to the encoder (least squares over a fine grid of delays);
   4. scale factor of that gyroscope axis;
   5. accelerometer axes: radial (along the arm, sign such that it reads -1 g hanging at rest) and tangential;
-     distance r from the axis to the sensor, from f_t = r·θ'' + g·sin θ and f_r = -r·θ'² - g·cos θ.
+     distance r from the axis to the sensor, from f_t = r·θ'' + g·sin θ and f_r = -r·θ'² - g·cos θ, together
+     with the errors of the accelerometer in the plane of the swing: [f_t, f_r]_measured = M·[f_t, f_r] + b
+     (M: gains, cross-axis terms and mounting angle; b: offsets). Without M and b, a gain or offset error of a
+     few % (within the LSM6DSO tolerances) is absorbed by the centripetal term r·θ'², always positive, and r
+     comes out several mm too large.
 
 Estimators of θ using the IMU only (the encoder is the reference):
   gyro_integration, accel_tilt, accel_tilt_compensated, complementary, kalman_imu.
@@ -79,18 +83,23 @@ class Calibration:
     acc_tan_sign: int
     r_m: float
     theta_rest_deg: float
-    acc_offset_deg: float = 0.0
+    acc_M: tuple = ((1.0, 0.0), (0.0, 1.0))   # [f_t, f_r]_measured = M·[f_t, f_r] + b (signed axes)
+    acc_b_g: tuple = (0.0, 0.0)               # offsets b (g), tangential and radial
+    acc_mount_deg: float = 0.0                # rotation part of M (informative: already corrected by M)
 
     def summary(self):
         ax = "xyz"
+        (mtt, mtr), (mrt, mrr) = self.acc_M
         return (f"rest at start: {self.rest_s:.2f} s, encoder angle {self.theta_rest_deg:.2f}°\n"
                 f"gyro bias: ({', '.join(f'{b:+.3f}' for b in self.gyro_bias_dps)}) °/s\n"
                 f"gyro axis of the pendulum: {'+' if self.gyro_sign > 0 else '-'}{ax[self.gyro_axis]}, "
                 f"scale factor {self.gyro_scale:.4f} (gyro / encoder)\n"
                 f"delay of the IMU sample: {self.delay_ms:+.2f} ms\n"
                 f"accelerometer: radial {'+' if self.acc_radial_sign > 0 else '-'}{ax[self.acc_radial_axis]}, "
-                f"tangential {'+' if self.acc_tan_sign > 0 else '-'}{ax[self.acc_tan_axis]}, r = {self.r_m * 1000:.1f} mm, "
-                f"mounting angle {self.acc_offset_deg:+.2f}° (subtracted from the accelerometer angle)")
+                f"tangential {'+' if self.acc_tan_sign > 0 else '-'}{ax[self.acc_tan_axis]}, r = {self.r_m * 1000:.1f} mm\n"
+                f"accelerometer errors (corrected): gain tangential {mtt:.4f}, radial {mrr:.4f}; "
+                f"offset tangential {self.acc_b_g[0] * 1000:+.1f} mg, radial {self.acc_b_g[1] * 1000:+.1f} mg; "
+                f"mounting angle {self.acc_mount_deg:+.2f}°; cross terms {mtr:+.4f}, {mrt:+.4f}")
 
     def as_dict(self):
         return asdict(self)
@@ -116,6 +125,33 @@ def estimate_delay(w_ref, w_meas, dt, max_ms=25.0, step_ms=0.1):
         errs.append(np.sum((A @ coef - y) ** 2))
     errs = np.array(errs)
     return taus[int(np.argmin(errs))], taus, errs
+
+
+def _acc_affine(ftm, frm, th, om, al, r, w=None):
+    """For a lever arm r, least-squares fit of [f_t, f_r]_measured = M·[f_t, f_r] + b (all in m/s²).
+    Returns (M, b, sum of squared residuals, residual norm per sample)."""
+    ft = r * al + G * np.sin(th)
+    fr = -r * om ** 2 - G * np.cos(th)
+    X = np.column_stack([ft, fr, np.ones_like(ft)])
+    if w is not None:
+        X, ftm, frm = X[w], ftm[w], frm[w]
+    ct = np.linalg.lstsq(X, ftm, rcond=None)[0]
+    cr = np.linalg.lstsq(X, frm, rcond=None)[0]
+    et, er = X @ ct - ftm, X @ cr - frm
+    M = np.array([[ct[0], ct[1]], [cr[0], cr[1]]])
+    return M, np.array([ct[2], cr[2]]), float(et @ et + er @ er), np.hypot(et, er)
+
+
+def _fit_lever_arm(ftm, frm, th, om, al, keep=None):
+    """r (m) minimising the residual of _acc_affine (variable projection: M and b are linear for a given r)."""
+    from scipy.optimize import minimize_scalar
+    grid = np.arange(0.0, 0.601, 0.005)
+    cost = [_acc_affine(ftm, frm, th, om, al, r, keep)[2] for r in grid]
+    i = int(np.argmin(cost))
+    lo, hi = grid[max(i - 1, 0)], grid[min(i + 1, len(grid) - 1)]
+    res = minimize_scalar(lambda r: _acc_affine(ftm, frm, th, om, al, r, keep)[2], bounds=(lo, hi),
+                          method="bounded", options={"xatol": 1e-5})
+    return float(res.x)
 
 
 def calibrate(d, motion=None):
@@ -151,23 +187,35 @@ def calibrate(d, motion=None):
     tan_sign = 1 if np.corrcoef(ft[m], np.sin(th_r[m]))[0, 1] > 0 else -1
     ft = tan_sign * ft
     fr = rad_sign * a[:, rad] * G
-    # least squares on r: [f_t - g sin θ ; f_r + g cos θ] = r [θ'' ; -θ'²]
-    y = np.concatenate([ft[m] - G * np.sin(th_r[m]), fr[m] + G * np.cos(th_r[m])])
-    X = np.concatenate([al_r[m], -om_r[m] ** 2])
-    r = float(X @ y / (X @ X))
-    # mounting angle: accelerometer angle minus encoder angle at rest
-    off = np.degrees(np.arctan2(tan_sign * f_rest[tan], -rad_sign * f_rest[rad])) - th_rest if rest_s > 0 else 0.0
+    # accelerometer: lever arm r, gains / cross terms M and offsets b, over the rest and the motion
+    ma = (t >= (motion[0] if motion else 0.0)) & (t <= (motion[1] if motion else t[-1]))
+    args = (ft[ma], fr[ma], th_r[ma], om_r[ma], al_r[ma])
+    r = _fit_lever_arm(*args)
+    # one robust pass: drop the samples far from the model (knocks on the rod, cable pulled, ...)
+    resid = _acc_affine(*args, r)[3]
+    mad = np.median(np.abs(resid - np.median(resid)))
+    keep = resid < np.median(resid) + 6 * 1.4826 * max(mad, 1e-6)
+    r = _fit_lever_arm(*args, keep=keep)
+    Mt, bt = _acc_affine(*args, r, keep)[:2]
+    mount = np.degrees(np.arctan2(Mt[1, 0] - Mt[0, 1], Mt[0, 0] + Mt[1, 1]))
     return Calibration(rest_s, tuple(float(b) for b in bias), ax, sign, float(k), float(tau * 1e3),
-                       rad, rad_sign, tan, tan_sign, r, float(th_rest), float(off))
+                       rad, rad_sign, tan, tan_sign, r, float(th_rest),
+                       tuple(tuple(float(v) for v in row) for row in Mt), tuple(float(v / G) for v in bt),
+                       float(mount))
 
 
-def imu_signals(d, cal: Calibration, use_scale=True):
-    """Calibrated pendulum-axis rate (°/s) and radial / tangential specific force (g), on the IMU time base."""
+def imu_signals(d, cal: Calibration, use_scale=True, use_acc_cal=True):
+    """Calibrated pendulum-axis rate (°/s) and radial / tangential specific force (g), on the IMU time base.
+    use_acc_cal: correct the gains, cross terms, mounting angle and offsets of the accelerometer (M, b)."""
     w = cal.gyro_sign * (d["g"][:, cal.gyro_axis] - cal.gyro_bias_dps[cal.gyro_axis])
     if use_scale:
         w = w / cal.gyro_scale
     fr = cal.acc_radial_sign * d["a"][:, cal.acc_radial_axis]
     ft = cal.acc_tan_sign * d["a"][:, cal.acc_tan_axis]
+    if use_acc_cal:
+        Mi = np.linalg.inv(np.array(cal.acc_M))
+        y = np.vstack([ft - cal.acc_b_g[0], fr - cal.acc_b_g[1]])
+        ft, fr = Mi @ y
     return w, fr, ft
 
 
@@ -263,6 +311,11 @@ def kalman_rts_encoder_gyro(theta_enc, w_gyro, dt, deg_per_count=0.09, gyro_nois
         xs[i] = xs[i] + C @ (xs[i + 1] - xp[i + 1])
         Ps[i] = Ps[i] + C @ (Ps[i + 1] - Pp[i + 1]) @ C.T
     return xs[:, 0], xs[:, 1], xs[:, 2]
+
+
+def angle_diff(a, b):
+    """a - b in degrees, brought to [-180, 180): an angle and the same angle ± 360° are equal."""
+    return (np.asarray(a) - np.asarray(b) + 180.0) % 360.0 - 180.0
 
 
 def rms(x):

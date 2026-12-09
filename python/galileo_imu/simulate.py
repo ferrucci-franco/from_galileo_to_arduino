@@ -62,7 +62,8 @@ def pendulum_truth(t_end=60.0, rest=3.0, hand=20.0, w0=4.62, beta=0.04, coulomb=
 
 def simulate_stream(t_end=60.0, rate=200, gyro_fs=1000, acc_fs=8, mag_fs=4, cpr=1000, r=0.05, seed=1,
                     loss=0.002, gyro_bias_dps=(0.6, -0.4, 0.9), gyro_scale_err=0.012, misalign_deg=1.5,
-                    gyro_noise_dps=0.06, acc_noise_g=0.0012, mount_sign=+1, **truth_kw):
+                    gyro_noise_dps=0.06, acc_noise_g=0.0012, acc_gain=(1.012, 0.986, 1.0),
+                    acc_bias_g=(0.018, -0.011, 0.004), mount_sign=+1, **truth_kw):
     """Return (bytes, truth dict). The bytes are what the board sends after the PC writes '#IMU':
     some ASCII lines of mode 0, '#OK IMU', a configuration frame, then fast and slow frames."""
     rng = np.random.default_rng(seed + 100)
@@ -105,7 +106,7 @@ def simulate_stream(t_end=60.0, rate=200, gyro_fs=1000, acc_fs=8, mag_fs=4, cpr=
         # specific force (accelerometer) in body axes, in g
         f_body = np.array([-r * om_i ** 2 - G * np.cos(th_i), r * al_i + G * np.sin(th_i), 0.0]) / G
         w_s = (1 + gyro_scale_err) * (Rm @ np.degrees(w_body)) + bias + rng.normal(0, gyro_noise_dps, 3)
-        f_s = Rm @ f_body + rng.normal(0, acc_noise_g, 3)
+        f_s = np.asarray(acc_gain) * (Rm @ f_body) + np.asarray(acc_bias_g) + rng.normal(0, acc_noise_g, 3)
         g_raw = tuple(int(np.clip(np.round(v / gs), -32768, 32767)) for v in w_s)
         a_raw = tuple(int(np.clip(np.round(v / as_), -32768, 32767)) for v in f_s)
         truth["t"].append(tk)
@@ -126,5 +127,6 @@ def simulate_stream(t_end=60.0, rate=200, gyro_fs=1000, acc_fs=8, mag_fs=4, cpr=
     out += P.encode_text("#OK STOP")
     out += b"Time: 0 ms, Angle: 0.0\r\n"
     truth = {k: np.array(v) for k, v in truth.items()}
-    truth.update(dict(r=r, gyro_bias_dps=bias, gyro_scale_err=gyro_scale_err, rate=rate))
+    truth.update(dict(r=r, gyro_bias_dps=bias, gyro_scale_err=gyro_scale_err, rate=rate,
+                      acc_gain=np.asarray(acc_gain), acc_bias_g=np.asarray(acc_bias_g)))
     return bytes(out), truth
