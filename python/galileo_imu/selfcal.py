@@ -26,6 +26,8 @@ from dataclasses import dataclass, asdict, field
 
 import numpy as np
 
+from . import estimators as E
+
 G = 9.80665
 
 
@@ -211,15 +213,17 @@ def scale_from_turns(d, cal):
 
 
 # ------------------------------------------------------------------------------------------------ signals
-def signals(d, cal, alpha_window_s=0.045):
+def signals(d, cal, causal=True):
     """ω (°/s) along the rotation axis, α (°/s²), and the accelerometer angle θ_acc (°) compensated for the
-    centripetal (r·ω²) and tangential (r·α) accelerations, zero at the first still position."""
-    from scipy.signal import savgol_filter
+    centripetal (r·ω²) and tangential (r·α) accelerations, zero at the first still position.
+    α: estimators.angular_acceleration (causal, real time) or, with causal=False, centred over 40 ms (offline)."""
     dt = d["dt"]
     w = (d["g"] - np.array(cal.gyro_bias_dps)) @ np.array(cal.axis) / cal.gyro_scale
-    win = max(5, int(round(alpha_window_s / dt)) | 1)
     wr = np.radians(w)
-    al = savgol_filter(wr, win, 2, deriv=1, delta=dt)
+    if causal:
+        al = E.angular_acceleration(wr, dt)
+    else:
+        al = E.savgol_derivative(wr, dt, window_s=0.04, order=2)
     ac = _calibrated(d["a"], cal)
     fr = ac @ np.array(cal.radial)
     ft = ac @ np.array(cal.tangential)

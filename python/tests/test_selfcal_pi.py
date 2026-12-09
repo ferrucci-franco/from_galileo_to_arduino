@@ -67,3 +67,18 @@ def test_selfcal_recovers_offsets_gains_and_scale():
     w, al, th_acc = S.signals(d, cal)
     th, _ = E.complementary_pi(w, th_acc, d["dt"], 1.0, 0.25)
     assert E.rms(E.angle_diff(th, d["theta_enc"])) < 0.2
+
+
+def test_causal_derivative_is_causal_and_exact_for_quadratics():
+    dt = 0.005
+    t = np.arange(400) * dt
+    x = 3.0 + 2.0 * t - 5.0 * t ** 2
+    d = E.causal_derivative(x, dt, window_s=0.06)
+    assert np.allclose(d[20:], 2.0 - 10.0 * t[20:], atol=1e-9)
+    # changing the future does not change the past
+    y = x.copy()
+    y[200:] += np.random.default_rng(0).normal(size=200)
+    assert np.array_equal(E.causal_derivative(y, dt)[:200], d[:200])
+    assert np.array_equal(E.backward_difference(y, dt)[:200], E.backward_difference(x, dt)[:200])
+    wf = E.kalman_rts_encoder_gyro(y, np.zeros_like(y), dt, smooth=False)[1]
+    assert np.array_equal(wf[:200], E.kalman_rts_encoder_gyro(x, np.zeros_like(x), dt, smooth=False)[1][:200])

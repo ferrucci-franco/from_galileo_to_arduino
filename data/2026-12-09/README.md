@@ -16,6 +16,11 @@ Raw columns: see [`doc/serial_protocol.md`](../../doc/serial_protocol.md) and [`
 
 ## Processed data
 
+All the estimates are **causal** (computed as in real time: sample k uses only samples ≤ k), with the default
+`--mode causal` of the scripts. The latency of the IMU sample with respect to the encoder (≈ 3 ms) is compensated
+causally by prediction (θ + τ·ω, ω + τ·θ''). Only the calibration (an offline fit, done once) and the reference
+`omega_ref_dps` use the whole recording. `--mode all` adds offline estimators for comparison (not in these files).
+
 ### With the encoder as reference: `*_estimates.csv`, `*_calibration.txt`, `*_angle_estimators.png`
 
 ```
@@ -23,11 +28,23 @@ python python/analyze_imu.py data/2026-12-09/pendulum_imu_2026-12-09_10-33-17.cs
 python python/analyze_imu.py data/2026-12-09/pendulum_imu_2026-12-09_10-53-35.csv --out ...
 ```
 
-One row per sample (encoder time base). Columns: `t_s`, `phase` (`rest`, `hand`, `free`), `theta_enc_deg`,
-`acc_tan_g`, `acc_rad_g` (calibrated accelerometer), the angle estimates `theta_gyro_int_deg`, `theta_acc_deg`,
-`theta_acc_comp_deg`, `theta_complementary_deg` (P, τ = 1 s), `theta_complementary_pi_deg` (PI, τ = 1 s, ζ = 1),
-`theta_kalman_deg`, `bias_pi_dps`, the angular velocities `omega_*_dps`, `gyro_residual_bias_dps`, and the errors
-against the encoder `err_*_deg` (wrapped to ±180°).
+One row per sample (encoder time base). Columns:
+
+| Column | Content |
+|---|---|
+| `t_s`, `phase` | time (s); `rest`, `hand`, `free` |
+| `theta_enc_deg` | encoder angle (reference) |
+| `acc_tan_g`, `acc_rad_g` | calibrated accelerometer, tangential and radial (g), as measured |
+| `theta_gyro_int_deg`, `theta_acc_deg`, `theta_acc_comp_deg` | gyro integration, accelerometer tilt, compensated tilt |
+| `theta_complementary_deg`, `theta_complementary_pi_deg`, `theta_kalman_deg` | P filter (τ = 1 s), PI filter (τ = 1 s, ζ = 1), Kalman (IMU only) |
+| `bias_pi_dps` | gyro bias estimated by the PI (after the bias measured at rest) |
+| `omega_enc_diff_dps` | encoder, backward difference |
+| `omega_enc_savgol_dps` | encoder, causal Savitzky–Golay (parabola through the last 60 ms) |
+| `omega_gyro_dps` | calibrated gyroscope |
+| `omega_enc_gyro_kf_dps`, `gyro_residual_bias_dps` | encoder + gyroscope, forward Kalman filter, and its residual gyro bias |
+| `omega_ref_dps` | reference for the rates: centred Savitzky–Golay of the encoder (offline, not an estimator) |
+| `err_*_deg` | error of each angle against the encoder (wrapped to ±180°) |
+| `err_omega_*_dps` | error of each rate against `omega_ref_dps` |
 
 ### Without the encoder: `*_no_encoder.csv`, `calibration_no_encoder.json`
 
@@ -40,7 +57,8 @@ Calibration from the still positions (gyro bias, accelerometer gains and offsets
 full turns (gyro scale), r from the ruler; the encoder is used only to compute the errors. Columns: `t_s`, `phase`
 (`still`, `hand`, `free`, `motion`), `theta_enc_deg`, `omega_dps`, `alpha_dps2`, `theta_acc_comp_deg`,
 `theta_p_deg` (P, τ = 1 s), `theta_pi_deg` (PI, τ = 1 s, ζ = 1), `bias_pi_dps`, `err_acc_comp_deg`, `err_p_deg`,
-`err_pi_deg`. The IMU columns are aligned with the encoder with the delay found by correlation (≈ 3 ms).
+`err_pi_deg`. α is a causal derivative of ω; the latency of the IMU (measured with the encoder, ≈ 3 ms) is
+compensated by prediction.
 
 ## Results (RMS error against the encoder, °)
 
@@ -48,10 +66,14 @@ Recording 10-33-17:
 
 | | by hand | free oscillation |
 |---|---|---|
-| calibrated with the encoder, P | 0.125 | 0.082 |
-| calibrated with the encoder, PI | 0.131 | 0.083 |
-| calibrated without the encoder, P | 0.213 | 0.103 |
-| calibrated without the encoder, PI | 0.222 | 0.106 |
+| calibrated with the encoder, P | 0.125 | 0.084 |
+| calibrated with the encoder, PI | 0.130 | 0.085 |
+| calibrated without the encoder, P | 0.213 | 0.108 |
+| calibrated without the encoder, PI | 0.222 | 0.110 |
+
+Angular velocity, RMS difference against `omega_ref_dps` (°/s), by hand / free oscillation: backward difference
+4.99 / 4.99, causal Savitzky–Golay 1.65 / 1.39, gyroscope 1.55 / 0.89 (the reference itself has about 1 °/s of
+quantisation noise).
 
 | Parameter | without encoder | with encoder |
 |---|---|---|

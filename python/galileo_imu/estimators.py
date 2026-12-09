@@ -18,7 +18,14 @@ Calibration (calibrate()):
 Estimators of θ using the IMU only (the encoder is the reference):
   gyro_integration, accel_tilt, accel_tilt_compensated, complementary (P), complementary_pi (PI, Mahony: also
   estimates the gyro bias), kalman_imu.
-Fusion encoder + gyroscope for θ' (better than differentiating the quantised encoder): kalman_rts_encoder_gyro.
+Fusion encoder + gyroscope for θ' (better than differentiating the quantised encoder): kalman_rts_encoder_gyro
+(forward Kalman filter, or with the RTS smoother).
+
+Causality: every estimator above is causal (sample k uses samples ≤ k, as in real time) except
+savgol_derivative and finite_difference (centred windows) and kalman_rts_encoder_gyro(smooth=True); their causal
+counterparts are causal_derivative, backward_difference and kalman_rts_encoder_gyro(smooth=False). The latency
+of the IMU sample (a few ms) is compensated causally with predict(). The calibration itself is an offline fit
+(done once, like the auto-tune of the web app): it may use any sample.
 """
 from __future__ import annotations
 
@@ -52,15 +59,46 @@ def uniform_grid(df, rate=None):
 
 
 def savgol_derivative(x, dt, window_s=0.06, order=3, deriv=1):
-    """Savitzky–Golay derivative (deriv=1 or 2) of a uniformly sampled signal."""
+    """Savitzky–Golay derivative (deriv=1 or 2) of a uniformly sampled signal, centred window: NOT causal
+    (uses (window − 1)/2 future samples). Offline only (calibration, reference)."""
     from scipy.signal import savgol_filter
     w = max(order + 2, int(round(window_s / dt)) | 1)
     return savgol_filter(x, w, order, deriv=deriv, delta=dt)
 
 
 def finite_difference(x, dt):
-    """Central difference (what one gets by differentiating the encoder naively)."""
+    """Central difference (x_{k+1} − x_{k−1}) / 2dt: NOT causal (uses the next sample)."""
     return np.gradient(x, dt)
+
+
+def causal_derivative(x, dt, window_s=0.06, order=2):
+    """Causal Savitzky–Golay derivative: least-squares polynomial of degree `order` through the last
+    n = window_s/dt samples (odd), differentiated at the newest one. Uses only past and present samples (real
+    time); exact, without lag, for polynomials up to that degree; noisier than the centred version. Before the
+    first n samples, x[0] is repeated."""
+    from scipy.signal import savgol_coeffs
+    n = max(order + 2, int(round(window_s / dt)) | 1)
+    h = savgol_coeffs(n, order, deriv=1, delta=dt, pos=n - 1, use="dot")
+    xp = np.concatenate([np.full(n - 1, x[0]), x])
+    return np.convolve(xp, h[::-1], "valid")
+
+
+def angular_acceleration(w, dt):
+    """Causal θ'' from ω: least-squares parabola through the last 40 ms (9 samples at 200 Hz), differentiated at
+    the newest sample (no lag for a quadratic signal). A straight line over 35 ms is slightly better on the bench
+    but lags by 15 ms and is clearly worse on the simulated recording."""
+    return causal_derivative(w, dt, window_s=0.04, order=2)
+
+
+def backward_difference(x, dt):
+    """(x_k − x_{k−1}) / dt: the simplest causal derivative (delay dt/2)."""
+    return np.concatenate([[0.0], np.diff(x) / dt])
+
+
+def predict(x, rate, tau):
+    """Causal compensation of a latency tau (s): x(t) ≈ x(t − tau) + tau·x'(t − tau), where x and its
+    derivative `rate` are the delayed signals (for an angle from the IMU, rate = ω of the gyroscope)."""
+    return x + tau * rate
 
 
 def shift(x, dt, tau):
@@ -231,11 +269,12 @@ def accel_tilt(fr, ft):
     return np.degrees(np.arctan2(ft, -fr))
 
 
-def accel_tilt_compensated(fr, ft, w, dt, r):
+def accel_tilt_compensated(fr, ft, w, dt, r, causal=True):
     """Same, after removing the centripetal (r·θ'²) and tangential (r·θ'') accelerations computed from the
-    gyroscope (needs r from the calibration)."""
+    gyroscope (needs r from the calibration). θ'': angular_acceleration() (causal) or, with causal=False, a
+    centred Savitzky–Golay derivative over 40 ms (offline)."""
     om = w * D2R
-    al = savgol_derivative(om, dt, window_s=0.04)
+    al = angular_acceleration(om, dt) if causal else savgol_derivative(om, dt, window_s=0.04)
     return np.degrees(np.arctan2(ft - r * al / G, -(fr + r * om ** 2 / G)))
 
 
@@ -310,11 +349,12 @@ def kalman_imu(w, theta_acc, dt, q_theta=0.05, q_bias=1e-4, r_acc=4.0, theta0=No
 
 
 def kalman_rts_encoder_gyro(theta_enc, w_gyro, dt, deg_per_count=0.09, gyro_noise_dps=0.1, q_alpha=2e5,
-                            q_bias=1e-3):
-    """Fusion of encoder angle and gyroscope rate, forward Kalman filter + Rauch–Tung–Striebel smoother.
+                            q_bias=1e-3, smooth=True):
+    """Fusion of encoder angle and gyroscope rate, forward Kalman filter (causal; smooth=False) + Rauch–Tung–
+    Striebel smoother (smooth=True: uses the whole recording, offline).
     State [θ, ω, b]: θ' = ω, ω' = white noise (density q_alpha, (°/s²)²/Hz), b' = white noise (q_bias).
     Measurements: θ_enc = θ + quantisation (variance Δ²/12), ω_gyro = ω + b + noise.
-    Returns (θ, ω, b) smoothed. The rate is much less noisy than the derivative of the encoder at low speed."""
+    Returns (θ, ω, b), filtered or smoothed. The rate is much less noisy than the derivative of the encoder at low speed."""
     n = len(theta_enc)
     F = np.array([[1, dt, 0], [0, 1, 0], [0, 0, 1.0]])
     Q = np.array([[dt ** 3 / 3, dt ** 2 / 2, 0], [dt ** 2 / 2, dt, 0], [0, 0, 0]]) * q_alpha
@@ -338,6 +378,8 @@ def kalman_rts_encoder_gyro(theta_enc, w_gyro, dt, deg_per_count=0.09, gyro_nois
         x = x + K @ (z - H @ x)
         P = (np.eye(3) - K @ H) @ P
         xs[i], Ps[i] = x, P
+    if not smooth:
+        return xs[:, 0], xs[:, 1], xs[:, 2]
     for i in range(n - 2, -1, -1):
         C = Ps[i] @ F.T @ np.linalg.inv(Pp[i + 1])
         xs[i] = xs[i] + C @ (xs[i + 1] - xp[i + 1])

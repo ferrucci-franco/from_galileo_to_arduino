@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Calibrate the AltIMU-10 v6 WITHOUT the encoder (as on a robot), then check the result against the encoder.
 
-    python calibrate_no_encoder.py still.csv [--turns turns.csv] [--r-mm 66] [--free 227.4] [--out results_no_encoder]
+    python calibrate_no_encoder.py still.csv [--turns turns.csv] [--r-mm 66] [--free 227.4] [--mode causal|all]
+                                   [--delay-ms 2.7] [--out results_no_encoder]
 
 still.csv: recording in IMU mode with the board still in several positions spread around the turn (for
            instance hanging, about +90°, upside down, about −90°, each 10-20 s), then any motion.
@@ -10,8 +11,10 @@ turns.csv: (optional, recommended) rest, one full turn, rest, one full turn back
 --r-mm:    distance from the rotation axis to the accelerometer chip, measured with a ruler.
 
 The calibration uses only rest and gravity (see galileo_imu/selfcal.py). The encoder is used afterwards, only
-to measure the error of the estimates: for that comparison the IMU is aligned with the encoder with the delay
-found by correlation (on a robot this delay is just a latency).
+to measure the error of the estimates.
+The estimates are causal (real time): α is a causal derivative of ω, and the latency of the IMU sample with
+respect to the encoder (--delay-ms; by default measured by correlation with the encoder) is compensated by
+prediction, θ + τ·ω and ω + τ·α. --mode all adds the compensated tilt with a centred (offline) derivative of ω.
 
 Outputs in --out: calibration_no_encoder.json, and for each recording <name>_no_encoder.csv (one row per sample:
 encoder, ω, α, compensated accelerometer angle, P and PI estimates, bias estimate of the PI, errors).
@@ -53,23 +56,35 @@ def evaluate(path, d, meta, cal, args, free=None):
         phase[s:e] = "still"
     cols = {"t_s": t, "phase": phase, "theta_enc_deg": enc, "omega_dps": w, "alpha_dps2": al,
             "theta_acc_comp_deg": th_acc, "theta_p_deg": th_p, "theta_pi_deg": th_pi, "bias_pi_dps": b_pi}
+    thetas = ["theta_acc_comp_deg", "theta_p_deg", "theta_pi_deg"]
+    if args.mode == "all":
+        cols["theta_acc_comp_centred_deg"] = S.signals(d, cal, causal=False)[2]
+        thetas.append("theta_acc_comp_centred_deg")
     name = os.path.splitext(os.path.basename(path))[0]
     if os.path.exists(os.path.join(args.out, f"{name}_no_encoder.csv")) and name in evaluate.done:
         name += "_2"
     evaluate.done.add(name)
     print(f"\n== {name}: {t[-1]:.1f} s, {len(segs)} still segments")
-    if has_enc:
-        # align the IMU with the encoder (only for the comparison)
+    # latency of the IMU sample: given, or measured with the encoder (offline, like a calibration)
+    if args.delay_ms is not None:
+        tau = args.delay_ms * 1e-3
+    elif has_enc:
         tau = E.estimate_delay(E.savgol_derivative(enc, dt), w, dt)[0]
-        for key in ("theta_acc_comp_deg", "theta_p_deg", "theta_pi_deg", "omega_dps", "alpha_dps2", "bias_pi_dps"):
-            cols[key] = E.shift(cols[key], dt, tau)
-        print(f"delay IMU-encoder (for the comparison only): {tau * 1e3:.1f} ms")
-        for key, lab in (("theta_acc_comp_deg", "err_acc_comp_deg"), ("theta_p_deg", "err_p_deg"),
-                         ("theta_pi_deg", "err_pi_deg")):
+    else:
+        tau = 0.0
+    print(f"latency of the IMU sample, compensated by prediction (θ + τ·ω, ω + τ·α): {tau * 1e3:.1f} ms")
+    for key in thetas:
+        cols[key] = E.predict(cols[key], w, tau)
+    cols["omega_dps"] = E.predict(w, al, tau)
+    if has_enc:
+        labs = []
+        for key in thetas:
+            lab = "err_" + key.removeprefix("theta_")
             cols[lab] = E.angle_diff(cols[key], enc)
-        print(f"{'RMS error (°)':24s}" + "".join(f"{p:>10s}" for p in ("still", "motion", "hand", "free")))
-        for lab in ("err_acc_comp_deg", "err_p_deg", "err_pi_deg"):
-            line = f"{lab:24s}"
+            labs.append(lab)
+        print(f"{'RMS error (°)':28s}" + "".join(f"{p:>10s}" for p in ("still", "motion", "hand", "free")))
+        for lab in labs:
+            line = f"{lab:28s}"
             for p in ("still", "motion", "hand", "free"):
                 m = phase == p
                 line += f"{E.rms(cols[lab][m]):10.3f}" if m.any() else f"{'':>10s}"
@@ -91,6 +106,10 @@ def main():
     ap.add_argument("--free", type=float, default=None, help="release time in still.csv (s), if not marked")
     ap.add_argument("--tau", type=float, default=1.0, help="time constant of the P part (s): Kp = 1/tau")
     ap.add_argument("--zeta", type=float, default=1.0, help="damping of the PI loop: Ki = (Kp/2ζ)²")
+    ap.add_argument("--mode", choices=("causal", "all"), default="causal",
+                    help="causal: real-time estimates only (default); all: also the offline compensated tilt")
+    ap.add_argument("--delay-ms", type=float, default=None,
+                    help="latency of the IMU sample (ms); default: measured with the encoder if it moves, else 0")
     ap.add_argument("--out", default="results_no_encoder")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)

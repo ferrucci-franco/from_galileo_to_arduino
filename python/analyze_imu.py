@@ -8,6 +8,10 @@ then comparison of the angle and angular-velocity estimators.
 The CSV is the one saved by the web app Pendulum IMU (https://ferrucci-lab.com/pendulum-imu/) or by
 acquire_imu.py. --free: time (s) at which the pendulum is released (start of the free oscillation); the
 metrics are then given separately for the motion by hand and for the free oscillation.
+--mode causal (default): only estimators that can run in real time (sample k uses samples <= k); the latency of
+the IMU sample is compensated by prediction, x + tau*x'. --mode all: also the offline (non-causal) estimators:
+centred derivatives of the encoder, Kalman RTS smoother, compensated tilt with a centred derivative of omega.
+The calibration is an offline fit in both modes (done once, like the auto-tune of the web app).
 Outputs: calibration and metrics on the console, figures (PNG), calibration (calibration.txt) and the processed
 data (estimates.csv: one row per sample, encoder, calibrated IMU and every estimate) in --out.
 """
@@ -30,10 +34,15 @@ COLUMNS = {
     "complementary": "theta_complementary_deg",
     "complementary PI": "theta_complementary_pi_deg",
     "Kalman (IMU only)": "theta_kalman_deg",
-    "encoder, finite difference": "omega_enc_diff_dps",
-    "encoder, Savitzky–Golay": "omega_enc_savgol_dps",
+    "encoder, backward difference": "omega_enc_diff_dps",
+    "encoder, causal Savitzky–Golay": "omega_enc_savgol_dps",
     "gyroscope (calibrated)": "omega_gyro_dps",
-    "encoder + gyro (Kalman RTS)": "omega_enc_gyro_rts_dps",
+    "encoder + gyro (Kalman)": "omega_enc_gyro_kf_dps",
+    # offline (non-causal), --mode all
+    "accel. tilt, compensated, centred α [offline]": "theta_acc_comp_centred_deg",
+    "encoder, central difference [offline]": "omega_enc_central_diff_dps",
+    "encoder, centred Savitzky–Golay [offline]": "omega_enc_savgol_centred_dps",
+    "encoder + gyro (Kalman RTS) [offline]": "omega_enc_gyro_rts_dps",
 }
 
 
@@ -76,6 +85,8 @@ def main():
     ap.add_argument("--keep-bias", action="store_true",
                     help="do not remove the gyro bias measured at rest (as if it had not been measured): "
                          "shows the permanent error of the P filter and the bias estimate of the PI")
+    ap.add_argument("--mode", choices=("causal", "all"), default="causal",
+                    help="causal: only real-time estimators (default); all: also the offline (non-causal) ones")
     ap.add_argument("--out", default="results")
     ap.add_argument("--no-plots", action="store_true")
     args = ap.parse_args()
@@ -97,6 +108,8 @@ def main():
     if args.keep_bias:
         w = w + cal.gyro_sign * cal.gyro_bias_dps[cal.gyro_axis] / cal.gyro_scale
         print("Gyro bias NOT removed (--keep-bias)")
+    print(f"Mode: {args.mode}" + (" (real-time estimators only)" if args.mode == "causal" else
+                                   " (real-time and offline estimators)"))
     th_enc = d["theta_enc"]
     th0 = E.shift(th_enc, dt, -tau)[0]
     est = {
@@ -109,24 +122,34 @@ def main():
     th_pi, b_pi = E.complementary_pi(w, est["accel. tilt, compensated"], dt, kp, ki)
     est[f"complementary PI (τ={args.tau:g} s, ζ={args.zeta:g})"] = th_pi
     est["Kalman (IMU only)"] = E.kalman_imu(w, est["accel. tilt, compensated"], dt)[0]
+    if args.mode == "all":
+        est["accel. tilt, compensated, centred α [offline]"] = E.accel_tilt_compensated(fr, ft, w, dt, cal.r_m,
+                                                                                        causal=False)
     print(f"PI estimator: Kp = {kp:.4g} 1/s, Ki = {ki:.4g} 1/s²; bias estimate at the end {b_pi[-1]:+.4f} °/s")
-    # bring every IMU estimate to the encoder time base
-    est = {k: E.shift(v, dt, tau) for k, v in est.items()}
-    b_pi = E.shift(b_pi, dt, tau)
+    # the IMU sample is tau older than the encoder: causal prediction x + tau·x' (x' = ω for the angles,
+    # α (causal derivative of ω) for ω) brings every IMU estimate to the time of the encoder
+    al = E.angular_acceleration(w, dt)
+    est = {k: E.predict(v, w, tau) for k, v in est.items()}
+    w_pred = E.predict(w, al, tau)
 
-    w_al = E.shift(w, dt, tau)
     rates = {
-        "encoder, finite difference": E.finite_difference(th_enc, dt),
-        "encoder, Savitzky–Golay": E.savgol_derivative(th_enc, dt),
-        "gyroscope (calibrated)": w_al,
+        "encoder, backward difference": E.backward_difference(th_enc, dt),
+        "encoder, causal Savitzky–Golay": E.causal_derivative(th_enc, dt, window_s=0.06),
+        "gyroscope (calibrated)": w_pred,
     }
-    th_f, w_f, b_f = E.kalman_rts_encoder_gyro(th_enc, w_al, dt, deg_per_count=deg_count)
-    rates["encoder + gyro (Kalman RTS)"] = w_f
+    _, rates["encoder + gyro (Kalman)"], b_f = E.kalman_rts_encoder_gyro(th_enc, w_pred, dt,
+                                                                         deg_per_count=deg_count, smooth=False)
+    w_ref_offline = E.savgol_derivative(th_enc, dt)
+    if args.mode == "all":
+        rates["encoder, central difference [offline]"] = E.finite_difference(th_enc, dt)
+        rates["encoder, centred Savitzky–Golay [offline]"] = w_ref_offline
+        rates["encoder + gyro (Kalman RTS) [offline]"] = E.kalman_rts_encoder_gyro(
+            th_enc, E.shift(w, dt, tau), dt, deg_per_count=deg_count)[1]
 
     # reference: truth (simulation), or the encoder alone (real data). For the rate the reference is the
-    # Savitzky–Golay derivative of the encoder: it has its own noise (quantisation, ~1 °/s), so the errors of
-    # the rate estimates are upper bounds. (The encoder + gyro fusion is not used as a reference: it contains
-    # the gyroscope, which would then be compared with itself.)
+    # centred Savitzky–Golay derivative of the encoder (offline: a reference for scoring, not an estimator); it
+    # has its own noise (quantisation, ~1 °/s), so the errors of the rate estimates are upper bounds. (The
+    # encoder + gyro fusion is not used as a reference: it contains the gyroscope, compared then with itself.)
     if truth is not None:
         th_ref = np.interp(t, truth["t"] - truth["t"][0], truth["theta_deg"])
         w_ref = np.interp(t, truth["t"] - truth["t"][0], truth["omega_dps"])
@@ -134,26 +157,26 @@ def main():
         w_ref_key = None
         est = {"encoder": th_enc, **est}
     else:
-        w_ref_key = "encoder, Savitzky–Golay"
-        th_ref, w_ref = th_enc, rates[w_ref_key]
-        ref_name = "encoder (angle) and its Savitzky–Golay derivative (rate)"
+        w_ref_key = "encoder, centred Savitzky–Golay [offline]"
+        th_ref, w_ref = th_enc, w_ref_offline
+        ref_name = "encoder (angle) and its centred Savitzky–Golay derivative (rate, offline)"
     phases = {"all": t >= cal.rest_s}
     if t_free:
         phases = {"by hand": (t >= cal.rest_s) & (t < t_free), "free oscillation": t >= t_free + 0.5}
 
     print(f"\n== Angle estimators: RMS error (°) against {ref_name}")
-    print(f"{'estimator':32s}" + "".join(f"{p:>18s}" for p in phases))
+    print(f"{'estimator':46s}" + "".join(f"{p:>18s}" for p in phases))
     for k, v in est.items():
-        print(f"{k:32s}" + "".join(f"{E.rms(E.angle_diff(v[m], th_ref[m])):18.3f}" for m in phases.values()))
+        print(f"{k:46s}" + "".join(f"{E.rms(E.angle_diff(v[m], th_ref[m])):18.3f}" for m in phases.values()))
     print(f"\n== Angular velocity: RMS difference (°/s) against {ref_name}")
-    print(f"{'estimate':32s}" + "".join(f"{p:>18s}" for p in phases))
+    print(f"{'estimate':46s}" + "".join(f"{p:>18s}" for p in phases))
     for k, v in rates.items():
         if k == w_ref_key:
             continue
-        print(f"{k:32s}" + "".join(f"{E.rms(v[m] - w_ref[m]):18.3f}" for m in phases.values()))
+        print(f"{k:46s}" + "".join(f"{E.rms(v[m] - w_ref[m]):18.3f}" for m in phases.values()))
 
     # processed data: one row per sample, on the encoder time base
-    fr_cal, ft_cal = (E.shift(x, dt, tau) for x in (fr, ft))
+    fr_cal, ft_cal = fr, ft                     # as measured (the IMU sample is tau older than the encoder)
     phase = np.full(len(t), "motion", dtype=object)
     phase[t < cal.rest_s] = "rest"
     if t_free:
@@ -167,9 +190,16 @@ def main():
     cols["gyro_residual_bias_dps"] = b_f
     if truth is not None:
         cols["theta_true_deg"], cols["omega_true_dps"] = th_ref, w_ref
-    # errors of every angle estimate against the reference (encoder, or truth in simulation), wrapped to ±180°
+    else:
+        cols["omega_ref_dps"] = w_ref           # reference for scoring the rates (offline), not an estimator
+    # errors of every angle estimate against the reference (encoder, or truth in simulation), wrapped to ±180°,
+    # and of every rate estimate against its reference
     for k, v in est.items():
-        cols["err_" + column(k).removeprefix("theta_")] = E.angle_diff(v, th_ref)
+        if k != "encoder":
+            cols["err_" + column(k).removeprefix("theta_")] = E.angle_diff(v, th_ref)
+    for k, v in rates.items():
+        if k != w_ref_key:
+            cols["err_" + column(k)] = v - w_ref
     path = os.path.join(args.out, "estimates.csv")
     pd.DataFrame(cols).to_csv(path, index=False, float_format="%.6g")
     with open(os.path.join(args.out, "calibration.txt"), "w") as f:
@@ -212,14 +242,14 @@ def plots(out, t, th_ref, est, w_ref, rates, d, cal, t_free, ref_name):
 
     # zoom on a turning point of the free oscillation: the quantisation of the encoder shows in θ'
     t0 = (t_free or cal.rest_s) + 10.0
-    w_enc = rates["encoder, finite difference"]
+    w_enc = rates["encoder, backward difference"]
     m = (t > t0) & (t < t0 + 2.0)
     if m.sum() > 10:
         i = np.argmin(np.abs(np.where(m, w_ref, np.inf)))
         z = (t > t[i] - 0.25) & (t < t[i] + 0.25)
         fig, ax = plt.subplots(figsize=(10, 5))
-        ax.plot(t[z], w_enc[z], ".-", lw=0.8, label="encoder, finite difference")
-        for k in ("encoder, Savitzky–Golay", "gyroscope (calibrated)", "encoder + gyro (Kalman RTS)"):
+        ax.plot(t[z], w_enc[z], ".-", lw=0.8, label="encoder, backward difference")
+        for k in ("encoder, causal Savitzky–Golay", "gyroscope (calibrated)", "encoder + gyro (Kalman)"):
             ax.plot(t[z], rates[k][z], lw=1.5, label=k)
         ax.plot(t[z], w_ref[z], "k--", lw=1, label="reference")
         ax.set_xlabel("t (s)")
