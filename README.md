@@ -1,7 +1,7 @@
 # From Galileo Galilei to Arduino
 This page presents a low-budget (under USD 100) didactic tool for a simple pendulum with angle measurement and real-time plotting. 
 
-The project involves measuring the angle of a pendulum and plotting the data in real-time using a incremental encoder, an Arduino Mega 2560 board and a computer running the web application [Pendulum Analyser](https://ferrucci-lab.com/pendulum/). The first version of the computer software, written in Python, is kept in [`v00_python/`](v00_python/).
+The project involves measuring the angle of a pendulum and plotting the data in real-time using a incremental encoder, an Arduino UNO R3 board (an Arduino Mega 2560 works too: same pins, same code) and a computer running the web application [Pendulum Analyser](https://ferrucci-lab.com/pendulum/). The first version of the computer software, written in Python, is kept in [`v00_python/`](v00_python/).
 
 This tool, designed by [Franco FERRUCCI](mailto:franco.ferrucci@upf.pf) is part of the 'Introduction to Practical Work' sessions in the first year of the 'Engineering Science' bachelor's program at the University of French Polynesia.
 
@@ -38,7 +38,7 @@ An AltIMU-10 v6 (Pololu: LSM6DSO gyroscope and accelerometer, LIS3MDL magnetomet
 - **Firmware v2** [`Arduino/galileo_to_arduino_imu`](Arduino/galileo_to_arduino_imu/): after each reset it behaves exactly as firmware v1 (TP mode, ASCII at 50 Hz), so the lab session and the app Pendulum Analyser are unchanged. The command `#IMU` switches it to binary frames at 50/100/200 Hz with the raw encoder count and the raw IMU data; ranges and rate are set with `#CFG` commands. Protocol: [`doc/serial_protocol.md`](doc/serial_protocol.md).
 - **Web app [Pendulum IMU](https://ferrucci-lab.com/pendulum-imu/)** (Chrome or Edge): connection, commands, live plots, live estimators, CSV recording; it also has a simulation mode that works without the bench. Source: [`pendulum-imu/`](https://github.com/ferrucci-franco/electronics/tree/main/pendulum-imu) in the repository `ferrucci-franco/electronics`.
 - **Python tools** [`python/`](python/): acquisition, calibration of the IMU against the encoder, comparison of the estimators, simulator of the bench (tests without hardware).
-- Wiring: [`doc/wiring/wiring_diagram_altimu.svg`](doc/wiring/wiring_diagram_altimu.svg).
+- Wiring: [`doc/wiring/wiring_diagram_uno_altimu.svg`](doc/wiring/wiring_diagram_uno_altimu.svg) (UNO R3) or [`doc/wiring/wiring_diagram_mega_altimu.svg`](doc/wiring/wiring_diagram_mega_altimu.svg) (Mega 2560).
 
 <p align="center">
 <img src="media/web_app/pendulum_imu_app.png" alt="Pendulum IMU web application: encoder angle and IMU estimates, angular velocity, accelerometer" width="800">
@@ -48,7 +48,7 @@ An AltIMU-10 v6 (Pololu: LSM6DSO gyroscope and accelerometer, LIS3MDL magnetomet
 - [Web application: Pendulum Analyser](#web-application-pendulum-analyser)
 - [IMU extension: encoder + AltIMU-10 v6](#imu-extension-encoder--altimu-10-v6)
 - [Repository recap](#repository-recap)
-- [Wiring (Arduino Mega 2560)](#wiring-arduino-mega-2560)
+- [Wiring (Arduino UNO R3 or Mega 2560)](#wiring-arduino-uno-r3-or-mega-2560)
 - [Videos](#videos)
 - [Photos & Screenshots](#photos--screenshots)
   - [Photos](#photos)
@@ -61,7 +61,7 @@ An AltIMU-10 v6 (Pololu: LSM6DSO gyroscope and accelerometer, LIS3MDL magnetomet
 
 ## Repository recap
 In this repository you will find the following elements:
-- [`Arduino/`](Arduino/): Arduino code (Arduino Mega 2560; also runs unchanged on an UNO R3). [`galileo_to_arduino`](Arduino/galileo_to_arduino/): firmware v1, used with the web application and with the Python tools. [`galileo_to_arduino_imu`](Arduino/galileo_to_arduino_imu/): firmware v2, same behaviour by default plus the IMU mode (see above). The encoder resolution is set by `encoder_CPR` (1000 by default; a commented line gives 1024).
+- [`Arduino/`](Arduino/): Arduino code (Arduino UNO R3; also runs unchanged on a Mega 2560). [`galileo_to_arduino`](Arduino/galileo_to_arduino/): firmware v1, used with the web application and with the Python tools. [`galileo_to_arduino_imu`](Arduino/galileo_to_arduino_imu/): firmware v2, same behaviour by default plus the IMU mode (see above). The encoder resolution is set by `encoder_CPR` (1000 by default; a commented line gives 1024).
 - [`python/`](python/): Python tools of the IMU extension (acquisition, calibration with or without the encoder, estimators, simulator).
 - [`data/`](data/): bench recordings with the IMU (raw CSV from the web application) and their processed data (all estimates and their errors against the encoder).
 - [`v00_python/`](v00_python/): first version of the computer software (Python), replaced by the web application:
@@ -75,16 +75,18 @@ In this repository you will find the following elements:
 - [`doc/`](doc/): serial protocol of firmware v2 ([`serial_protocol.md`](doc/serial_protocol.md)), wiring diagrams ([`wiring/`](doc/wiring/)), current lab-session handout [`TP_GALILEE_v02`](doc/TP_GALILEE_v02.pdf) (French, PDF and DOCX), encoder slides, encoder drawing and QR code. The handouts of the Python version (2024, FR/EN) are in [`doc/v00/`](doc/v00/).
 - [`media/`](media/): pictures and screenshots.
 - Bill of material (comming soon).
-- Electrical diagram: see [Wiring](#wiring-arduino-mega-2560).
+- Electrical diagram: see [Wiring](#wiring-arduino-uno-r3-or-mega-2560).
 
-## Wiring (Arduino Mega 2560)
+## Wiring (Arduino UNO R3 or Mega 2560)
 <p align="center">
-<img src="doc/wiring/wiring_diagram.svg" alt="Wiring diagram: Arduino Mega 2560, incremental encoder, MAX7219 display, front panel and PC" width="900">
+<img src="doc/wiring/wiring_diagram_uno.svg" alt="Wiring diagram: Arduino UNO R3, incremental encoder, MAX7219 display, front panel and PC" width="900">
+
+The bench is designed for an Arduino UNO R3. Some benches were built with an Arduino Mega 2560 instead: the pins and the firmware are the same, see [`doc/wiring/wiring_diagram_mega.svg`](doc/wiring/wiring_diagram_mega.svg).
 </p>
 
-The diagram is generated by [`doc/wiring/make_wiring_diagram.py`](doc/wiring/make_wiring_diagram.py) (SVG; a PNG copy is in the same folder).
+The diagrams are generated by [`doc/wiring/make_wiring_diagram.py`](doc/wiring/make_wiring_diagram.py) (`python3 make_wiring_diagram.py --all`: SVG, and a PNG copy in the same folder). [`doc/wiring/app/`](doc/wiring/app/) holds the simplified UNO R3 version shown in the web application, in English, French and Spanish.
 
-With the IMU extension: the AltIMU-10 v6 on the pendulum arm, connected to the I²C pins SDA/SCL next to AREF (D20/D21 on the Mega, A4/A5 on an UNO), 5V and GND (VDD and SA0 not connected): see [`doc/wiring/wiring_diagram_altimu.svg`](doc/wiring/wiring_diagram_altimu.svg). Use thin, flexible wires fixed along the arm near the pivot: the cable adds friction to the pendulum.
+With the IMU extension: the AltIMU-10 v6 on the pendulum arm, connected to the I²C pins SDA/SCL next to AREF (D20/D21 on the Mega, A4/A5 on an UNO), 5V and GND (VDD and SA0 not connected): see [`doc/wiring/wiring_diagram_uno_altimu.svg`](doc/wiring/wiring_diagram_uno_altimu.svg) (UNO R3) or [`doc/wiring/wiring_diagram_mega_altimu.svg`](doc/wiring/wiring_diagram_mega_altimu.svg) (Mega 2560). Use thin, flexible wires fixed along the arm near the pivot: the cable adds friction to the pendulum.
 
 | Arduino pin | Connected to |
 |---|---|

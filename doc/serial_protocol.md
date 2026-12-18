@@ -9,7 +9,7 @@ This document is the contract between the Arduino firmware
 | Item | Value |
 |---|---|
 | Link | USB serial, **115200 baud, 8N1**, no flow control |
-| Boards | Arduino Mega 2560 (bench), Arduino UNO R3 (same pins, same code) |
+| Boards | Arduino UNO R3 (bench design), Arduino Mega 2560 (some benches; same pins, same code) |
 | Reset | Opening the port resets the board (DTR auto-reset): it always starts in **mode 0** |
 | Mode 0 (default, "TP") | ASCII, 50 Hz, identical to firmware v1 — the lab session TP_GALILEE_v02 and the app [Pendulum Analyser](https://ferrucci-lab.com/pendulum/) work unchanged |
 | Mode 1 ("IMU") | Binary frames, 50/100/200 Hz, raw encoder counts + raw AltIMU-10 v6 data; entered only on request (`#IMU`) |

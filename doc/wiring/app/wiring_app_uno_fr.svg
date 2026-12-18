@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000">
 <defs>
 <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
  <stop offset="0" stop-color="#f4f6f7"/><stop offset="0.5" stop-color="#aab3b9"/><stop offset="1" stop-color="#e3e7ea"/></linearGradient>
@@ -15,21 +15,50 @@
 </defs>
 <rect width="1500" height="1000" fill="#ffffff"/>
 <rect x="8" y="8" width="1484" height="984" rx="16" fill="#fbfcfd" stroke="#dfe4e8"/>
-<text x="750.0" y="50" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="27" fill="#1d2b36" text-anchor="middle" font-weight="bold" >From Galileo to Arduino — wiring diagram with AltIMU-10 v6</text>
-<text x="750.0" y="78" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" fill="#5d6d7e" text-anchor="middle" font-weight="normal" >Arduino Mega 2560 · incremental encoder · MAX7219 display · front panel · AltIMU-10 v6 (I²C) · PC (web app)</text>
-<g filter="url(#sh)"><rect x="330" y="520" width="700" height="370" rx="14" fill="url(#board)" stroke="#00666b" stroke-width="2"/></g>
+<text x="750.0" y="50" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="27" fill="#1d2b36" text-anchor="middle" font-weight="bold" >From Galileo to Arduino — schéma de câblage</text>
+<text x="750.0" y="78" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15" fill="#5d6d7e" text-anchor="middle" font-weight="normal" >Arduino UNO R3 · codeur incrémental · afficheur MAX7219 · face avant · PC (application web)</text>
+<g filter="url(#sh)"><rect x="330" y="520" width="530" height="370" rx="14" fill="url(#board)" stroke="#00666b" stroke-width="2"/></g>
 <circle cx="352" cy="542" r="8" fill="#fbfcfd" stroke="#c9a34a" stroke-width="3"/>
-<circle cx="1008" cy="868" r="8" fill="#fbfcfd" stroke="#c9a34a" stroke-width="3"/>
+<circle cx="838" cy="868" r="8" fill="#fbfcfd" stroke="#c9a34a" stroke-width="3"/>
 <circle cx="352" cy="868" r="8" fill="#fbfcfd" stroke="#c9a34a" stroke-width="3"/>
-<circle cx="970" cy="542" r="8" fill="#fbfcfd" stroke="#c9a34a" stroke-width="3"/>
+<circle cx="800" cy="542" r="8" fill="#fbfcfd" stroke="#c9a34a" stroke-width="3"/>
 <rect x="296" y="556" width="62" height="58" rx="4" fill="url(#metal)" stroke="#7f8c8d" stroke-width="1.5"/>
 <rect x="304" y="570" width="34" height="30" rx="3" fill="#2d3436"/>
 <rect x="300" y="790" width="66" height="54" rx="5" fill="#1e1e1e"/>
 <circle cx="320" cy="817" r="10" fill="#3d3d3d"/>
-<g transform="rotate(45 850 705)"><rect x="805" y="660" width="90" height="90" rx="4" fill="#1e1e1e"/><circle cx="818" cy="673" r="4" fill="#3a3a3a"/></g>
-<text x="850" y="709" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#c8c8c8" text-anchor="middle" font-weight="normal" >ATmega2560</text>
+<rect x="650" y="688" width="170" height="44" rx="3" fill="#1e1e1e"/>
+<circle cx="660" cy="710" r="4" fill="#3a3a3a"/>
+<rect x="656" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="656" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="668" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="668" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="680" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="680" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="692" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="692" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="704" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="704" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="716" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="716" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="728" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="728" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="740" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="740" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="752" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="752" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="764" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="764" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="776" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="776" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="788" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="788" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="800" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="800" y="732" width="6" height="5" fill="#b9c1c7"/>
+<rect x="812" y="683" width="6" height="5" fill="#b9c1c7"/>
+<rect x="812" y="732" width="6" height="5" fill="#b9c1c7"/>
+<text x="735" y="714" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#c8c8c8" text-anchor="middle" font-weight="normal" >ATmega328P</text>
 <text x="395" y="700" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="36" fill="#ffffff" text-anchor="start" font-weight="bold" letter-spacing="2">ARDUINO</text>
-<text x="397" y="735" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24" fill="#e8fbfb" text-anchor="start" font-weight="bold" letter-spacing="3">MEGA 2560</text>
+<text x="397" y="735" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24" fill="#e8fbfb" text-anchor="start" font-weight="bold" letter-spacing="3">UNO R3</text>
 <rect x="430" y="530" width="182" height="20" rx="2" fill="#1f1f1f"/>
 <rect x="436" y="536" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
 <text x="443.5" y="556" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="end" font-weight="normal" transform="rotate(-90 443.5 556)" >SCL</text>
@@ -68,25 +97,7 @@
 <text x="731.5" y="556" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="end" font-weight="normal" transform="rotate(-90 731.5 556)" >TX 1</text>
 <rect x="742" y="536" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
 <text x="749.5" y="556" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="end" font-weight="normal" transform="rotate(-90 749.5 556)" >RX 0</text>
-<rect x="754" y="530" width="146" height="20" rx="2" fill="#1f1f1f"/>
-<rect x="760" y="536" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="767.5" y="556" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="end" font-weight="normal" transform="rotate(-90 767.5 556)" >14</text>
-<rect x="778" y="536" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="785.5" y="556" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="end" font-weight="normal" transform="rotate(-90 785.5 556)" >15</text>
-<rect x="796" y="536" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="803.5" y="556" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="end" font-weight="normal" transform="rotate(-90 803.5 556)" >16</text>
-<rect x="814" y="536" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="821.5" y="556" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="end" font-weight="normal" transform="rotate(-90 821.5 556)" >17</text>
-<rect x="832" y="536" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="839.5" y="556" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="end" font-weight="normal" transform="rotate(-90 839.5 556)" >18</text>
-<rect x="850" y="536" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="857.5" y="556" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="end" font-weight="normal" transform="rotate(-90 857.5 556)" >19</text>
-<rect x="868" y="536" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="875.5" y="556" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="end" font-weight="normal" transform="rotate(-90 875.5 556)" >20</text>
-<rect x="886" y="536" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="893.5" y="556" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="end" font-weight="normal" transform="rotate(-90 893.5 556)" >21</text>
 <text x="673" y="612" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#e8fbfb" text-anchor="middle" font-weight="bold" >DIGITAL (PWM ~)</text>
-<text x="827" y="612" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#e8fbfb" text-anchor="middle" font-weight="bold" >COMMUNICATION</text>
 <rect x="550" y="860" width="146" height="20" rx="2" fill="#1f1f1f"/>
 <rect x="556" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
 <rect x="574" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
@@ -103,7 +114,8 @@
 <text x="671.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 671.5 854)" >GND</text>
 <rect x="682" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
 <text x="689.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 689.5 854)" >VIN</text>
-<rect x="702" y="860" width="146" height="20" rx="2" fill="#1f1f1f"/>
+<text x="623" y="806" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#e8fbfb" text-anchor="middle" font-weight="bold" >POWER</text>
+<rect x="702" y="860" width="110" height="20" rx="2" fill="#1f1f1f"/>
 <rect x="708" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
 <text x="715.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 715.5 854)" >A0</text>
 <rect x="726" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
@@ -116,77 +128,18 @@
 <text x="787.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 787.5 854)" >A4</text>
 <rect x="798" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
 <text x="805.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 805.5 854)" >A5</text>
-<rect x="816" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="823.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 823.5 854)" >A6</text>
-<rect x="834" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="841.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 841.5 854)" >A7</text>
-<rect x="846" y="860" width="146" height="20" rx="2" fill="#1f1f1f"/>
-<rect x="852" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="859.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 859.5 854)" >A8</text>
-<rect x="870" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="877.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 877.5 854)" >A9</text>
-<rect x="888" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="895.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 895.5 854)" >A10</text>
-<rect x="906" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="913.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 913.5 854)" >A11</text>
-<rect x="924" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="931.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 931.5 854)" >A12</text>
-<rect x="942" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="949.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 949.5 854)" >A13</text>
-<rect x="960" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="967.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 967.5 854)" >A14</text>
-<rect x="978" y="866" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="985.5" y="854" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#ffffff" text-anchor="start" font-weight="normal" transform="rotate(-90 985.5 854)" >A15</text>
-<text x="623" y="806" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#e8fbfb" text-anchor="middle" font-weight="bold" >POWER</text>
-<text x="847" y="806" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#e8fbfb" text-anchor="middle" font-weight="bold" >ANALOG IN</text>
-<rect x="982" y="566" width="38" height="282" rx="2" fill="#1f1f1f"/>
-<rect x="988" y="571" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="571" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="587" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="587" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="603" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="603" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="619" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="619" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="635" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="635" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="651" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="651" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="667" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="667" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="683" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="683" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="699" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="699" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="715" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="715" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="731" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="731" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="747" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="747" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="763" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="763" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="779" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="779" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="795" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="795" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="811" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="811" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="988" y="827" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<rect x="1006" y="827" width="8" height="8" fill="#5a5a5a" stroke="#8a8a8a" stroke-width="0.8"/>
-<text x="1001" y="560" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9" fill="#e8fbfb" text-anchor="middle" font-weight="bold" >22–53</text>
+<text x="757" y="806" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#e8fbfb" text-anchor="middle" font-weight="bold" >ANALOG IN</text>
 <g filter="url(#sh)"><rect x="48" y="588" width="204" height="130" rx="8" fill="#2d3436"/></g>
 <rect x="58" y="598" width="184" height="110" rx="3" fill="#f4f7fb"/>
 <rect x="58" y="598" width="184" height="16" fill="#1f6feb"/>
-<text x="64" y="610" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#fff" text-anchor="start" font-weight="bold" >Pendulum Analyser</text>
+<text x="64" y="610" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#fff" text-anchor="start" font-weight="bold" >Analyseur de Pendule</text>
 <polyline points="70.0,628.0 72.0,629.1 74.0,631.0 76.0,633.5 78.0,636.6 80.0,640.1 82.0,644.0 84.0,648.2 86.0,652.5 88.0,656.8 90.0,661.1 92.0,665.2 94.0,669.1 96.0,672.6 98.0,675.7 100.0,678.4 102.0,680.5 104.0,682.2 106.0,683.2 108.0,683.8 110.0,683.8 112.0,683.2 114.0,682.2 116.0,680.8 118.0,679.0 120.0,676.9 122.0,674.5 124.0,671.9 126.0,669.2 128.0,666.4 130.0,663.7 132.0,661.0 134.0,658.5 136.0,656.2 138.0,654.1 140.0,652.3 142.0,650.8 144.0,649.6 146.0,648.8 148.0,648.3 150.0,648.1 152.0,648.3 154.0,648.8 156.0,649.6 158.0,650.7 160.0,652.0 162.0,653.4 164.0,655.0 166.0,656.7 168.0,658.4 170.0,660.2 172.0,661.9 174.0,663.6 176.0,665.1 178.0,666.5 180.0,667.7 182.0,668.8 184.0,669.6 186.0,670.2 188.0,670.6 190.0,670.8 192.0,670.8 194.0,670.5 196.0,670.1 198.0,669.5 200.0,668.7 202.0,667.8 204.0,666.9 206.0,665.8 208.0,664.7 210.0,663.6 212.0,662.5 214.0,661.4 216.0,660.4 218.0,659.5 220.0,658.7 222.0,658.0 224.0,657.4 226.0,656.9 228.0,656.6" fill="none" stroke="#d63031" stroke-width="2"/>
 <line x1="70" y1="662" x2="232" y2="662" stroke="#b2bec3" stroke-width="1"/>
 <path d="M 30 718 L 270 718 L 282 738 L 18 738 Z" fill="#636e72"/>
 <rect x="120" y="721" width="60" height="5" rx="2" fill="#4a5459"/>
-<text x="150" y="762" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" fill="#1d2b36" text-anchor="middle" font-weight="bold" >PC — web app Pendulum Analyser</text>
-<text x="150" y="780" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" fill="#5d6d7e" text-anchor="middle" font-weight="normal" >ferrucci-lab.com/pendulum (Chrome / Edge)</text>
+<text x="150" y="762" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" fill="#1d2b36" text-anchor="middle" font-weight="bold" >PC — Analyseur de Pendule</text>
 <path d="M 270 728 C 285 728 285 586 300 586" fill="none" stroke="#2d3436" stroke-width="8" stroke-linecap="round"/>
-<text x="150" y="800" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" fill="#5d6d7e" text-anchor="middle" font-weight="normal" >USB serial · 115200 baud · one angle every 20 ms</text>
+<text x="150" y="780" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" fill="#5d6d7e" text-anchor="middle" font-weight="normal" >Câble USB (liaison série)</text>
 <g filter="url(#sh)"><rect x="40" y="140" width="360" height="150" rx="8" fill="url(#pcb)" stroke="#143470" stroke-width="1.5"/></g>
 <rect x="58" y="156" width="324" height="92" rx="4" fill="#111111"/>
 <g transform="translate(72 174) skewX(-7)">
@@ -261,7 +214,7 @@
 <rect x="0.0" y="5.5" width="5.5" height="19.8" rx="2" fill="#2a1110"/>
 <rect x="5.5" y="25.2" width="15.0" height="5.5" rx="2" fill="#2a1110"/>
 <circle cx="30" cy="54" r="2.6" fill="#3a1412"/></g>
-<text x="220" y="132" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" fill="#1d2b36" text-anchor="middle" font-weight="bold" >MAX7219 — 8-digit 7-segment display</text>
+<text x="220" y="132" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" fill="#1d2b36" text-anchor="middle" font-weight="bold" >MAX7219 — afficheur 8 chiffres à 7 segments</text>
 <rect x="215" y="276" width="10" height="10" fill="#d4af37" stroke="#8a6d1a"/>
 <text x="220" y="268" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold" >VCC</text>
 <rect x="245" y="276" width="10" height="10" fill="#d4af37" stroke="#8a6d1a"/>
@@ -273,7 +226,7 @@
 <rect x="335" y="276" width="10" height="10" fill="#d4af37" stroke="#8a6d1a"/>
 <text x="340" y="268" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold" >CLK</text>
 <g filter="url(#sh)"><rect x="715" y="150" width="300" height="150" rx="10" fill="#262626"/></g>
-<text x="865" y="138" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" fill="#1d2b36" text-anchor="middle" font-weight="bold" >Front panel</text>
+<text x="865" y="138" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" fill="#1d2b36" text-anchor="middle" font-weight="bold" >Face avant</text>
 <circle cx="770" cy="205" r="27" fill="url(#metal)" stroke="#6c757d"/>
 <circle cx="770" cy="205" r="20" fill="#2ecc71" stroke="#1e8449" stroke-width="3"/>
 <circle cx="770" cy="205" r="7" fill="#d9b44a" stroke="#8a6d1a" stroke-width="1.5"/>
@@ -282,17 +235,17 @@
 <circle cx="850" cy="205" r="20" fill="#2ecc71" stroke="#1e8449" stroke-width="3"/>
 <circle cx="850" cy="205" r="7" fill="#d9b44a" stroke="#8a6d1a" stroke-width="1.5"/>
 <circle cx="850" cy="205" r="3" fill="#2b2b2b"/>
-<text x="770" y="256" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" >B copy</text>
-<text x="850" y="256" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" >A copy</text>
-<text x="770" y="272" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#b2bec3" text-anchor="middle" font-weight="normal" >scope</text>
-<text x="850" y="272" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#b2bec3" text-anchor="middle" font-weight="normal" >scope</text>
+<text x="770" y="256" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" >Copie de B</text>
+<text x="850" y="256" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" >Copie de A</text>
+<text x="770" y="272" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#b2bec3" text-anchor="middle" font-weight="normal" >oscillo</text>
+<text x="850" y="272" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#b2bec3" text-anchor="middle" font-weight="normal" >oscillo</text>
 <circle cx="950" cy="205" r="31" fill="url(#metal)" stroke="#6c757d"/>
 <circle cx="950" cy="205" r="24" fill="none" stroke="#4aa3ff" stroke-width="4" filter="url(#glow)"/>
 <circle cx="950" cy="205" r="19" fill="url(#btn)" stroke="#8a949a"/>
-<text x="950" y="256" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" >Push button</text>
+<text x="950" y="256" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" >Bouton-poussoir</text>
 <text x="950" y="272" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#b2bec3" text-anchor="middle" font-weight="normal" >angle = 0</text>
 <g filter="url(#sh)"><rect x="1305" y="150" width="170" height="150" rx="10" fill="#262626"/></g>
-<text x="1390" y="138" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" fill="#1d2b36" text-anchor="middle" font-weight="bold" >Front panel</text>
+<text x="1390" y="138" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" fill="#1d2b36" text-anchor="middle" font-weight="bold" >Face avant</text>
 <circle cx="1350" cy="205" r="27" fill="url(#metal)" stroke="#6c757d"/>
 <circle cx="1350" cy="205" r="20" fill="#e74c3c" stroke="#922b21" stroke-width="3"/>
 <circle cx="1350" cy="205" r="7" fill="#d9b44a" stroke="#8a6d1a" stroke-width="1.5"/>
@@ -303,10 +256,10 @@
 <circle cx="1430" cy="205" r="3" fill="#2b2b2b"/>
 <circle cx="1430" cy="205" r="20" fill="none" stroke="#555" stroke-width="2"/>
 <text x="1350" y="256" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" >TX</text>
-<text x="1350" y="272" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#b2bec3" text-anchor="middle" font-weight="normal" >scope</text>
+<text x="1350" y="272" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#b2bec3" text-anchor="middle" font-weight="normal" >oscillo</text>
 <text x="1430" y="256" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" >GND</text>
-<text x="1430" y="272" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#b2bec3" text-anchor="middle" font-weight="normal" >scope</text>
-<text x="1160" y="100" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" fill="#1d2b36" text-anchor="middle" font-weight="bold" >Incremental encoder — 1000 CPR</text>
+<text x="1430" y="272" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" fill="#b2bec3" text-anchor="middle" font-weight="normal" >oscillo</text>
+<text x="1160" y="100" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14" fill="#1d2b36" text-anchor="middle" font-weight="bold" >Codeur incrémental</text>
 <g filter="url(#sh)"><circle cx="1160" cy="192" r="78" fill="url(#metal)" stroke="#6c757d" stroke-width="1.5"/></g>
 <circle cx="1160" cy="192" r="64" fill="#2f3640"/>
 <circle cx="1160" cy="192" r="58" fill="#dfe6e9"/>
@@ -487,95 +440,48 @@
 <text x="710" y="471" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.5" fill="#e67e22" text-anchor="middle" font-weight="bold" >D2</text>
 <rect x="715.8" y="477" width="24.4" height="16" rx="8" fill="#ffffff" stroke="#c0392b" stroke-width="1.6"/>
 <text x="728" y="489" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="bold" >D1</text>
-<g filter="url(#sh)"><rect x="60" y="392" width="190" height="96" rx="6" fill="#1d4fa0" stroke="#123a7a" stroke-width="1.5"/></g>
-<rect x="84" y="420" width="30" height="30" rx="2" fill="#1e1e1e"/>
-<rect x="132" y="424" width="22" height="22" rx="2" fill="#1e1e1e"/>
-<rect x="170" y="428" width="16" height="16" rx="2" fill="#1e1e1e"/>
-<text x="99" y="466" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8.5" fill="#dfe8ff" text-anchor="middle" font-weight="normal" >LSM6DSO</text>
-<text x="143" y="466" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8.5" fill="#dfe8ff" text-anchor="middle" font-weight="normal" >LIS3MDL</text>
-<text x="178" y="478" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8.5" fill="#dfe8ff" text-anchor="middle" font-weight="normal" >LPS22DF</text>
-<text x="84" y="410" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" fill="#ffffff" text-anchor="start" font-weight="bold" >AltIMU-10 v6</text>
-<text x="155" y="382" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" fill="#1d2b36" text-anchor="middle" font-weight="bold" >AltIMU-10 v6 — on the pendulum arm</text>
-<text x="155" y="506" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" fill="#5d6d7e" text-anchor="middle" font-weight="normal" >gyro + accel · magnetometer · barometer</text>
-<rect x="240" y="405" width="10" height="10" fill="#d4af37" stroke="#8a6d1a"/>
-<text x="234" y="414" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.5" fill="#ffffff" text-anchor="end" font-weight="bold" >SDA</text>
-<rect x="240" y="425" width="10" height="10" fill="#d4af37" stroke="#8a6d1a"/>
-<text x="234" y="434" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.5" fill="#ffffff" text-anchor="end" font-weight="bold" >SCL</text>
-<rect x="240" y="445" width="10" height="10" fill="#d4af37" stroke="#8a6d1a"/>
-<text x="234" y="454" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.5" fill="#ffffff" text-anchor="end" font-weight="bold" >VIN</text>
-<rect x="240" y="465" width="10" height="10" fill="#d4af37" stroke="#8a6d1a"/>
-<text x="234" y="474" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9.5" fill="#ffffff" text-anchor="end" font-weight="bold" >GND</text>
-<path d="M 458 536 L 458.0 422.0 Q 458 410 446.0 410.0 L 250 410" fill="none" stroke="#1d1d1d" stroke-opacity="0.45" stroke-width="7.0" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 458 536 L 458.0 422.0 Q 458 410 446.0 410.0 L 250 410" fill="none" stroke="#e84393" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="458" cy="536" r="3.2" fill="#1d1d1d"/>
-<circle cx="250" cy="410" r="3.2" fill="#1d1d1d"/>
-<path d="M 440 536 L 440.0 442.0 Q 440 430 428.0 430.0 L 250 430" fill="none" stroke="#1d1d1d" stroke-opacity="0.45" stroke-width="7.0" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 440 536 L 440.0 442.0 Q 440 430 428.0 430.0 L 250 430" fill="none" stroke="#fdcb6e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="440" cy="536" r="3.2" fill="#1d1d1d"/>
-<circle cx="250" cy="430" r="3.2" fill="#1d1d1d"/>
-<path d="M 250 450 L 297.0 450.0 Q 300 450 300.0 453.0 L 300 456" fill="none" stroke="#1d1d1d" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 250 450 L 297.0 450.0 Q 300 450 300.0 453.0 L 300 456" fill="none" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="250" cy="450" r="3.2" fill="#1d1d1d"/>
-<circle cx="300" cy="456" r="3.2" fill="#1d1d1d"/>
-<line x1="300" y1="456" x2="300" y2="464" stroke="#c0392b" stroke-width="2.2"/>
-<rect x="284" y="464" width="32" height="17" rx="4" fill="#c0392b"/>
-<text x="300" y="477" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold" >5V</text>
-<path d="M 250 470 L 268.0 470.0 Q 272 470 272.0 474.0 L 272 478" fill="none" stroke="#1d1d1d" stroke-opacity="0.45" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 250 470 L 268.0 470.0 Q 272 470 272.0 474.0 L 272 478" fill="none" stroke="#1d1d1d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="250" cy="470" r="3.2" fill="#1d1d1d"/>
-<circle cx="272" cy="478" r="3.2" fill="#1d1d1d"/>
-<g stroke="#1d1d1d" stroke-width="2.2" stroke-linecap="round"><line x1="272" y1="478" x2="272" y2="488"/><line x1="262" y1="488" x2="282" y2="488"/><line x1="266" y1="493" x2="278" y2="493"/><line x1="269.5" y1="498" x2="274.5" y2="498"/></g>
-<circle cx="458" cy="540" r="8" fill="none" stroke="#e84393" stroke-width="3"/>
-<circle cx="440" cy="540" r="8" fill="none" stroke="#fdcb6e" stroke-width="3"/>
 <rect x="1062" y="520" width="413" height="440" rx="12" fill="#ffffff" stroke="#dfe4e8"/>
-<text x="1082" y="552" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" fill="#1d2b36" text-anchor="start" font-weight="bold" >Connections</text>
+<text x="1082" y="552" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="17" fill="#1d2b36" text-anchor="start" font-weight="bold" >Connexions</text>
 <line x1="1084" y1="582" x2="1114" y2="582" stroke="#e67e22" stroke-width="5" stroke-linecap="round"/>
 <text x="1126" y="586" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D2</text>
-<text x="1194" y="586" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Encoder A (interrupt, pull-up)</text>
-<line x1="1084" y1="606" x2="1114" y2="606" stroke="#2e86de" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="610" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D3</text>
-<text x="1194" y="610" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Encoder B (interrupt, pull-up)</text>
-<line x1="1084" y1="630" x2="1114" y2="630" stroke="#16a085" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="634" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D4</text>
-<text x="1194" y="634" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Push button to GND (pull-up)</text>
-<line x1="1084" y1="654" x2="1114" y2="654" stroke="#e67e22" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="658" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D5</text>
-<text x="1194" y="658" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Copy of A → green socket</text>
-<line x1="1084" y1="678" x2="1114" y2="678" stroke="#2e86de" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="682" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D6</text>
-<text x="1194" y="682" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Copy of B → green socket</text>
-<line x1="1084" y1="702" x2="1114" y2="702" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="706" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D1 (TX)</text>
-<text x="1194" y="706" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Serial frame → red socket</text>
-<line x1="1084" y1="726" x2="1114" y2="726" stroke="#57606f" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="730" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D10</text>
-<text x="1194" y="730" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >MAX7219 CLK</text>
-<line x1="1084" y1="750" x2="1114" y2="750" stroke="#a4b0be" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="754" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D11</text>
-<text x="1194" y="754" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >MAX7219 CS</text>
-<line x1="1084" y1="774" x2="1114" y2="774" stroke="#7d5fff" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="778" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D12</text>
-<text x="1194" y="778" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >MAX7219 DIN</text>
-<line x1="1084" y1="798" x2="1114" y2="798" stroke="#e84393" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="802" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >SDA</text>
-<text x="1194" y="802" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >AltIMU-10 v6 SDA (I²C data)</text>
-<line x1="1084" y1="822" x2="1114" y2="822" stroke="#fdcb6e" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="826" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >SCL</text>
-<text x="1194" y="826" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >AltIMU-10 v6 SCL (I²C clock)</text>
-<line x1="1084" y1="846" x2="1114" y2="846" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="850" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >5V</text>
-<text x="1194" y="850" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Encoder +V, display VCC, IMU VIN</text>
-<line x1="1084" y1="870" x2="1114" y2="870" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round"/>
-<text x="1126" y="874" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >GND</text>
-<text x="1194" y="874" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Encoder 0V, display, button, socket, IMU</text>
-<line x1="1082" y1="890" x2="1455" y2="890" stroke="#dfe4e8"/>
-<text x="1084" y="910" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.5" fill="#5d6d7e" text-anchor="start" font-weight="normal" >SDA/SCL next to AREF = D20/D21 (Mega) = A4/A5 (UNO).</text>
-<text x="1084" y="929" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.5" fill="#5d6d7e" text-anchor="start" font-weight="normal" >IMU VDD and SA0 not connected. Encoder Z not connected.</text>
-<text x="1084" y="948" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.5" fill="#5d6d7e" text-anchor="start" font-weight="normal" >Both front-panel drawings are the same panel.</text>
+<text x="1194" y="586" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Codeur, voie A</text>
+<line x1="1084" y1="609" x2="1114" y2="609" stroke="#2e86de" stroke-width="5" stroke-linecap="round"/>
+<text x="1126" y="613" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D3</text>
+<text x="1194" y="613" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Codeur, voie B</text>
+<line x1="1084" y1="636" x2="1114" y2="636" stroke="#16a085" stroke-width="5" stroke-linecap="round"/>
+<text x="1126" y="640" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D4</text>
+<text x="1194" y="640" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Bouton-poussoir (angle = 0)</text>
+<line x1="1084" y1="663" x2="1114" y2="663" stroke="#e67e22" stroke-width="5" stroke-linecap="round"/>
+<text x="1126" y="667" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D5</text>
+<text x="1194" y="667" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Copie de A → douille verte</text>
+<line x1="1084" y1="690" x2="1114" y2="690" stroke="#2e86de" stroke-width="5" stroke-linecap="round"/>
+<text x="1126" y="694" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D6</text>
+<text x="1194" y="694" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Copie de B → douille verte</text>
+<line x1="1084" y1="717" x2="1114" y2="717" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<text x="1126" y="721" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D1 (TX)</text>
+<text x="1194" y="721" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Données série → douille rouge</text>
+<line x1="1084" y1="744" x2="1114" y2="744" stroke="#57606f" stroke-width="5" stroke-linecap="round"/>
+<text x="1126" y="748" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D10</text>
+<text x="1194" y="748" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >MAX7219 CLK</text>
+<line x1="1084" y1="771" x2="1114" y2="771" stroke="#a4b0be" stroke-width="5" stroke-linecap="round"/>
+<text x="1126" y="775" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D11</text>
+<text x="1194" y="775" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >MAX7219 CS</text>
+<line x1="1084" y1="798" x2="1114" y2="798" stroke="#7d5fff" stroke-width="5" stroke-linecap="round"/>
+<text x="1126" y="802" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >D12</text>
+<text x="1194" y="802" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >MAX7219 DIN</text>
+<line x1="1084" y1="825" x2="1114" y2="825" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/>
+<text x="1126" y="829" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >5V</text>
+<text x="1194" y="829" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Codeur +V, afficheur VCC</text>
+<line x1="1084" y1="852" x2="1114" y2="852" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round"/>
+<text x="1126" y="856" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#1d2b36" text-anchor="start" font-weight="bold" >GND</text>
+<text x="1194" y="856" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12.5" fill="#34495e" text-anchor="start" font-weight="normal" >Codeur 0V, afficheur, bouton, douille noire</text>
+<line x1="1082" y1="875" x2="1455" y2="875" stroke="#dfe4e8"/>
+<text x="1084" y="895" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.5" fill="#5d6d7e" text-anchor="start" font-weight="normal" >La voie Z (index) du codeur n’est pas connectée.</text>
+<text x="1084" y="914" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.5" fill="#5d6d7e" text-anchor="start" font-weight="normal" >Les deux faces avant dessinées sont le même panneau.</text>
 <g stroke="#1d1d1d" stroke-width="2.2" stroke-linecap="round"><line x1="1330" y1="534" x2="1330" y2="544"/><line x1="1320" y1="544" x2="1340" y2="544"/><line x1="1324" y1="549" x2="1336" y2="549"/><line x1="1327.5" y1="554" x2="1332.5" y2="554"/></g>
 <text x="1346" y="553" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" fill="#5d6d7e" text-anchor="start" font-weight="normal" >= GND</text>
 <line x1="1434" y1="532" x2="1434" y2="540" stroke="#c0392b" stroke-width="2.2"/>
 <rect x="1418" y="540" width="32" height="17" rx="4" fill="#c0392b"/>
 <text x="1434" y="553" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold" >5V</text>
 <text x="1418" y="553" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11" fill="#5d6d7e" text-anchor="end" font-weight="normal" >=</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozMThiZWJiNi03ZjZmLTRiMGItOTZlZS04NDRiZmZlZWI3MWEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJ3Fq4IFPgaEDHLdWUrHrKsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2ZTljZjMxNS1lNTgzLTQzNzUtYmMwYi1hZDMwNTIxODU2OWFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo9Ht/7eI1fP9acmWRJ8uzsgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggFeYoePLTVnqNVmmvk/ZJolcxyO/YgJCu0taZ5LHaH8+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDd3tWr597w6hkEZZJxJk78AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCAFiVwvaKKuMzJBXh10EWXr2pX/PcYYbzczpm17EngrHmRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoAAQkWZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjMxOGJlYmI2LTdmNmYtNGIwYi05NmVlLTg0NGJmZmVlYjcxYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjA5ZDQxZjBjLTRiNGEtNDZmOS05ZDM1LWNkNjJiZDliZWI3MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAV5ih48tNWeo1Waa+T9kmiVzHI79iAkK7S1pnksdofz6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggW2X0yCv36kuR6W2gOiSJR/SXTU6m3ePHuqIdhXMDzsOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggJrxoPGZ8FhE/7lOM6bYEvhZBNY1qZGiXtL3yAfTnyKp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQC8o7P4UiPrGxh6iKNYmsBtW04q3l/rHsPcWWl8DyodDY24l/DpTjvbigdncohXZ+3Pt4+XcTelJK/agF5naMqU=</c2pa:manifest></metadata></svg>
+</svg>
