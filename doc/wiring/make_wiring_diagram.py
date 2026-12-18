@@ -483,10 +483,10 @@ else:
              "Firmware: Arduino/galileo_to_arduino (encoder_CPR = 1000)."]
 for i, s in enumerate(notes):
     text(LX + 22, ny + 6 + i * 19, s, 11.5, "#5d6d7e", anchor="start")
-gnd(LX + 268, LY + 14)
-text(LX + 284, LY + 33, "= GND", 11, "#5d6d7e", anchor="start")
-vcc(LX + 372, LY + 12)
-text(LX + 356, LY + 33, "=", 11, "#5d6d7e", anchor="end")
+gnd(LX + 228, LY + 14)
+text(LX + 244, LY + 33, "= GND", 11, "#5d6d7e", anchor="start")
+vcc(LX + 336, LY + 12)
+text(LX + 358, LY + 33, "= 5 V", 11, "#5d6d7e", anchor="start")
 
 add("</svg>")
 open(sys.argv[1], "w").write("\n".join(out))
